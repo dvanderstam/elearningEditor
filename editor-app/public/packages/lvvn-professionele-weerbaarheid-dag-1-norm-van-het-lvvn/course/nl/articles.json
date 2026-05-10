@@ -1,0 +1,290 @@
+[
+  {
+    "_id": "69eb2d51f89c982cebae3350",
+    "_type": "article",
+    "title": ".",
+    "displayTitle": "",
+    "body": "",
+    "_classes": " no-element-backgrounds no-article-backgrounds background-colour1",
+    "_parentId": "69eb2d51f89c982cebae332b",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_assessment": {
+      "_isEnabled": false,
+      "_id": "",
+      "_attempts": -1,
+      "_isPercentageBased": true,
+      "_scoreToPass": 60,
+      "_correctToPass": 60,
+      "_includeInTotalScore": true,
+      "_assessmentWeight": 1,
+      "_suppressMarking": false,
+      "_isResetOnRevisit": false,
+      "_allowResetIfPassed": false,
+      "_scrollToOnReset": false,
+      "_randomisation": {
+        "_isEnabled": false,
+        "_blockCount": -1
+      },
+      "_banks": {
+        "_isEnabled": false,
+        "_split": "",
+        "_randomisation": false
+      },
+      "_questions": {
+        "_resetType": "hard",
+        "_canShowFeedback": false,
+        "_canShowMarking": false,
+        "_canShowModelAnswer": false
+      }
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": false,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_assessmentSingleSubmit": {
+      "_isEnabled": false,
+      "instructionText": "Click 'Submit' if you are happy with your answers above.",
+      "unlimitedAttemptsRemaining": "Unlimited attempts remaining",
+      "noAttemptsRemaining": "No attempts remaining",
+      "submissionError": "Please answer all the above questions before clicking 'Submit'",
+      "_shouldDisplayAttempts": false,
+      "resetCorrectAnswersOnReset": false,
+      "_canShowFeedback": false,
+      "questionComponentFeedbackType": "generic",
+      "_feedback": {
+        "correctness": "",
+        "pass": "",
+        "fail": {
+          "noAttemptsRemaining": "",
+          "attemptsRemaining": ""
+        }
+      }
+    }
+  },
+  {
+    "_id": "69eb2d51f89c982cebae3352",
+    "_type": "article",
+    "title": ".",
+    "displayTitle": "",
+    "body": "",
+    "_classes": " no-element-backgrounds no-article-backgrounds background-colour1",
+    "_parentId": "69eb2d51f89c982cebae332d",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_assessment": {
+      "_isEnabled": false,
+      "_id": "",
+      "_attempts": -1,
+      "_isPercentageBased": true,
+      "_scoreToPass": 60,
+      "_correctToPass": 60,
+      "_includeInTotalScore": true,
+      "_assessmentWeight": 1,
+      "_suppressMarking": false,
+      "_isResetOnRevisit": false,
+      "_allowResetIfPassed": false,
+      "_scrollToOnReset": false,
+      "_randomisation": {
+        "_isEnabled": false,
+        "_blockCount": -1
+      },
+      "_banks": {
+        "_isEnabled": false,
+        "_split": "",
+        "_randomisation": false
+      },
+      "_questions": {
+        "_resetType": "hard",
+        "_canShowFeedback": false,
+        "_canShowMarking": false,
+        "_canShowModelAnswer": false
+      }
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": false,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_assessmentSingleSubmit": {
+      "_isEnabled": false,
+      "instructionText": "Click 'Submit' if you are happy with your answers above.",
+      "unlimitedAttemptsRemaining": "Unlimited attempts remaining",
+      "noAttemptsRemaining": "No attempts remaining",
+      "submissionError": "Please answer all the above questions before clicking 'Submit'",
+      "_shouldDisplayAttempts": false,
+      "resetCorrectAnswersOnReset": false,
+      "_canShowFeedback": false,
+      "questionComponentFeedbackType": "generic",
+      "_feedback": {
+        "correctness": "",
+        "pass": "",
+        "fail": {
+          "noAttemptsRemaining": "",
+          "attemptsRemaining": ""
+        }
+      }
+    }
+  },
+  {
+    "_id": "69eb2d51f89c982cebae3356",
+    "_type": "article",
+    "title": "'Emotie mag, agressie niet'",
+    "displayTitle": "'Emotie mag, agressie niet'",
+    "body": "",
+    "_classes": " no-element-backgrounds no-article-backgrounds background-colour1",
+    "_parentId": "69eb2d51f89c982cebae332f",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_assessment": {
+      "_isEnabled": false,
+      "_id": "",
+      "_attempts": -1,
+      "_isPercentageBased": true,
+      "_scoreToPass": 60,
+      "_correctToPass": 60,
+      "_includeInTotalScore": true,
+      "_assessmentWeight": 1,
+      "_suppressMarking": false,
+      "_isResetOnRevisit": false,
+      "_allowResetIfPassed": false,
+      "_scrollToOnReset": false,
+      "_randomisation": {
+        "_isEnabled": false,
+        "_blockCount": -1
+      },
+      "_banks": {
+        "_isEnabled": false,
+        "_split": "",
+        "_randomisation": false
+      },
+      "_questions": {
+        "_resetType": "hard",
+        "_canShowFeedback": false,
+        "_canShowMarking": false,
+        "_canShowModelAnswer": false
+      }
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": false,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_assessmentSingleSubmit": {
+      "_isEnabled": false,
+      "instructionText": "Click 'Submit' if you are happy with your answers above.",
+      "unlimitedAttemptsRemaining": "Unlimited attempts remaining",
+      "noAttemptsRemaining": "No attempts remaining",
+      "submissionError": "Please answer all the above questions before clicking 'Submit'",
+      "_shouldDisplayAttempts": false,
+      "resetCorrectAnswersOnReset": false,
+      "_canShowFeedback": false,
+      "questionComponentFeedbackType": "generic",
+      "_feedback": {
+        "correctness": "",
+        "pass": "",
+        "fail": {
+          "noAttemptsRemaining": "",
+          "attemptsRemaining": ""
+        }
+      }
+    }
+  },
+  {
+    "_id": "69eb2d51f89c982cebae3354",
+    "_type": "article",
+    "title": "Sta eens stil bij de volgende vragen - niet zichtbaar",
+    "displayTitle": "Sta eens stil bij de volgende vragen - niet zichtbaar",
+    "body": "",
+    "_classes": " no-element-backgrounds no-article-backgrounds background-colour1",
+    "_parentId": "69eb2d51f89c982cebae332d",
+    "_isOptional": false,
+    "_isAvailable": false,
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_assessment": {
+      "_isEnabled": false,
+      "_id": "",
+      "_attempts": -1,
+      "_isPercentageBased": true,
+      "_scoreToPass": 60,
+      "_correctToPass": 60,
+      "_includeInTotalScore": true,
+      "_assessmentWeight": 1,
+      "_suppressMarking": false,
+      "_isResetOnRevisit": false,
+      "_allowResetIfPassed": false,
+      "_scrollToOnReset": false,
+      "_randomisation": {
+        "_isEnabled": false,
+        "_blockCount": -1
+      },
+      "_banks": {
+        "_isEnabled": false,
+        "_split": "",
+        "_randomisation": false
+      },
+      "_questions": {
+        "_resetType": "hard",
+        "_canShowFeedback": false,
+        "_canShowMarking": false,
+        "_canShowModelAnswer": false
+      }
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": false,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_assessmentSingleSubmit": {
+      "_isEnabled": false,
+      "instructionText": "Click 'Submit' if you are happy with your answers above.",
+      "unlimitedAttemptsRemaining": "Unlimited attempts remaining",
+      "noAttemptsRemaining": "No attempts remaining",
+      "submissionError": "Please answer all the above questions before clicking 'Submit'",
+      "_shouldDisplayAttempts": false,
+      "resetCorrectAnswersOnReset": false,
+      "_canShowFeedback": false,
+      "questionComponentFeedbackType": "generic",
+      "_feedback": {
+        "correctness": "",
+        "pass": "",
+        "fail": {
+          "noAttemptsRemaining": "",
+          "attemptsRemaining": ""
+        }
+      }
+    }
+  }
+]

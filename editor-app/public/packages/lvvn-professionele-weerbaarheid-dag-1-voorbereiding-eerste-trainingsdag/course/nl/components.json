@@ -1,0 +1,406 @@
+[
+  {
+    "_id": "69eb2dcda97684168ab539ab",
+    "_type": "component",
+    "_component": "text",
+    "_layout": "full",
+    "_classes": "",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_isHidden": false,
+    "_isVisible": true,
+    "_isResetOnRevisit": "false",
+    "_ariaLevel": 0,
+    "_disableAccessibilityState": false,
+    "_parentId": "69eb2dcda97684168ab5394c",
+    "title": "Text",
+    "displayTitle": "",
+    "body": "<p>Het eerste online deel zit er op, binnenkort heb je de eerste fysieke trainingsdag. Deze dag bestaat afwisselend uit theorie en pratijk delen, in de middag sluit een rollenspelacteur aan om vaardigheden te oefenen en te onderzoeken welke effecten verschillende interventies hebben. Maak ter voorbereiding de volgende vragen.<br>&nbsp;</p>",
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-1s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": true,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_mentor": {
+      "_isEnabled": false,
+      "_registeredMentors": []
+    },
+    "_tutor": {
+      "_isInherited": true,
+      "_type": "notify",
+      "_classes": "",
+      "_hasNotifyBottomButton": false,
+      "_button": {
+        "text": "{{_globals._extensions._tutor.hideFeedback}}",
+        "ariaLabel": "{{_globals._extensions._tutor.hideFeedback}}"
+      }
+    },
+    "instruction": ""
+  },
+  {
+    "_id": "69eb2dcda97684168ab539f3",
+    "_type": "component",
+    "_component": "slider",
+    "_layout": "full",
+    "_classes": "",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_isHidden": false,
+    "_isVisible": true,
+    "_isResetOnRevisit": "false",
+    "_ariaLevel": 0,
+    "_disableAccessibilityState": false,
+    "_parentId": "69eb2dcda97684168ab53950",
+    "title": "Op een schaal van 1 (weinig) tot 10 (veel), in hoeverre heb je op eerdere werkplekken ervaring opgedaan met emotioneel gedrag?",
+    "displayTitle": "Op een schaal van 1 (weinig) tot 10 (veel), in hoeverre heb je op eerdere werkplekken ervaring opgedaan met emotioneel gedrag?",
+    "body": "",
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": true,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_tutor": {
+      "_isInherited": true,
+      "_type": "notify",
+      "_classes": "",
+      "_hasNotifyBottomButton": false,
+      "_button": {
+        "text": "{{_globals._extensions._tutor.hideFeedback}}",
+        "ariaLabel": "{{_globals._extensions._tutor.hideFeedback}}"
+      }
+    },
+    "_mentor": {
+      "_isEnabled": false,
+      "_registeredMentors": []
+    },
+    "instruction": "",
+    "ariaQuestion": "",
+    "ariaScaleName": "",
+    "_attempts": 1,
+    "_canShowModelAnswer": false,
+    "_canShowFeedback": false,
+    "_canShowMarking": false,
+    "_shouldDisplayAttempts": false,
+    "_questionWeight": 1,
+    "_recordInteraction": true,
+    "labelStart": "",
+    "labelEnd": "",
+    "_scaleStart": 1,
+    "_scaleEnd": 10,
+    "_scaleStep": 1,
+    "scaleStepPrefix": "",
+    "scaleStepSuffix": "",
+    "_correctAnswer": "",
+    "_correctRange": {
+      "_bottom": 0,
+      "_top": 0
+    },
+    "_showScaleIndicator": true,
+    "_showNumber": true,
+    "_showScale": true,
+    "_showScaleNumbers": true,
+    "_feedback": {
+      "title": "",
+      "correct": "",
+      "_incorrect": {
+        "final": "",
+        "notFinal": ""
+      }
+    },
+    "_buttons": {
+      "_submit": {
+        "buttonText": "",
+        "ariaLabel": ""
+      },
+      "_reset": {
+        "buttonText": "",
+        "ariaLabel": ""
+      },
+      "_showCorrectAnswer": {
+        "buttonText": "",
+        "ariaLabel": ""
+      },
+      "_hideCorrectAnswer": {
+        "buttonText": "",
+        "ariaLabel": ""
+      },
+      "_showFeedback": {
+        "buttonText": "",
+        "ariaLabel": ""
+      },
+      "remainingAttemptsText": "",
+      "remainingAttemptText": ""
+    }
+  },
+  {
+    "_id": "69eb2dcda97684168ab539f5",
+    "_type": "component",
+    "_component": "slider",
+    "_layout": "full",
+    "_classes": "",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_isHidden": false,
+    "_isVisible": true,
+    "_isResetOnRevisit": "false",
+    "_ariaLevel": 0,
+    "_disableAccessibilityState": false,
+    "_parentId": "69eb2dcda97684168ab53990",
+    "title": "Op een schaal van 1 tot 10, in hoeverre heb je op eerdere werkplekken ervaring opgedaan met agressief gedrag?",
+    "displayTitle": "Op een schaal van 1 tot 10, in hoeverre heb je op eerdere werkplekken ervaring opgedaan met agressief gedrag?",
+    "body": "",
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": true,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_tutor": {
+      "_isInherited": true,
+      "_type": "notify",
+      "_classes": "",
+      "_hasNotifyBottomButton": false,
+      "_button": {
+        "text": "{{_globals._extensions._tutor.hideFeedback}}",
+        "ariaLabel": "{{_globals._extensions._tutor.hideFeedback}}"
+      }
+    },
+    "_mentor": {
+      "_isEnabled": false,
+      "_registeredMentors": []
+    },
+    "instruction": "",
+    "ariaQuestion": "",
+    "ariaScaleName": "",
+    "_attempts": 1,
+    "_canShowModelAnswer": false,
+    "_canShowFeedback": false,
+    "_canShowMarking": false,
+    "_shouldDisplayAttempts": false,
+    "_questionWeight": 1,
+    "_recordInteraction": true,
+    "labelStart": "",
+    "labelEnd": "",
+    "_scaleStart": 1,
+    "_scaleEnd": 10,
+    "_scaleStep": 1,
+    "scaleStepPrefix": "",
+    "scaleStepSuffix": "",
+    "_correctAnswer": "",
+    "_correctRange": {
+      "_bottom": 0,
+      "_top": 0
+    },
+    "_showScaleIndicator": true,
+    "_showNumber": true,
+    "_showScale": true,
+    "_showScaleNumbers": true,
+    "_feedback": {
+      "title": "",
+      "correct": "",
+      "_incorrect": {
+        "final": "",
+        "notFinal": ""
+      }
+    },
+    "_buttons": {
+      "_submit": {
+        "buttonText": "",
+        "ariaLabel": ""
+      },
+      "_reset": {
+        "buttonText": "",
+        "ariaLabel": ""
+      },
+      "_showCorrectAnswer": {
+        "buttonText": "",
+        "ariaLabel": ""
+      },
+      "_hideCorrectAnswer": {
+        "buttonText": "",
+        "ariaLabel": ""
+      },
+      "_showFeedback": {
+        "buttonText": "",
+        "ariaLabel": ""
+      },
+      "remainingAttemptsText": "",
+      "remainingAttemptText": ""
+    }
+  },
+  {
+    "_id": "69eb2dcda97684168ab539f7",
+    "_type": "component",
+    "_component": "openTextInput",
+    "_layout": "full",
+    "_classes": "",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_isHidden": false,
+    "_isVisible": true,
+    "_isResetOnRevisit": "false",
+    "_ariaLevel": 0,
+    "_disableAccessibilityState": false,
+    "_parentId": "69eb2dcda97684168ab53992",
+    "title": "Wat zijn je wensen en verwachtingen voor de trainingsdag?",
+    "displayTitle": "Wat zijn je wensen en verwachtingen voor de trainingsdag?",
+    "body": "",
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": true,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_mentor": {
+      "_isEnabled": false,
+      "_registeredMentors": []
+    },
+    "_tutor": {
+      "_isInherited": true,
+      "_type": "notify",
+      "_classes": "",
+      "_hasNotifyBottomButton": false,
+      "_button": {
+        "text": "{{_globals._extensions._tutor.hideFeedback}}",
+        "ariaLabel": "{{_globals._extensions._tutor.hideFeedback}}"
+      }
+    },
+    "instruction": "",
+    "_canShowModelAnswer": false,
+    "_canShowMarking": false,
+    "placeholder": "",
+    "_allowedCharacters": 500,
+    "remainingCharactersText": "resterende karakters",
+    "_recordInteraction": true,
+    "modelAnswer": "<p>.</p>",
+    "savedMessage": "Changes saved",
+    "_buttons": {
+      "_submit": {
+        "buttonText": "",
+        "ariaLabel": ""
+      },
+      "_showCorrectAnswer": {
+        "buttonText": "Show model answer",
+        "ariaLabel": "Show model answer (button)"
+      },
+      "_hideCorrectAnswer": {
+        "buttonText": "Hide model answer",
+        "ariaLabel": "Hide model answer (button)"
+      },
+      "_showFeedback": {
+        "buttonText": "",
+        "ariaLabel": ""
+      },
+      "_reset": {
+        "buttonText": "Reset",
+        "ariaLabel": "Reset"
+      }
+    }
+  },
+  {
+    "_id": "69eb2dcda97684168ab539f9",
+    "_type": "component",
+    "_component": "openTextInput",
+    "_layout": "full",
+    "_classes": "",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_isHidden": false,
+    "_isVisible": true,
+    "_isResetOnRevisit": "false",
+    "_ariaLevel": 0,
+    "_disableAccessibilityState": false,
+    "_parentId": "69eb2dcda97684168ab53994",
+    "title": "Zijn er nog bijzonderheden waar we in de training rekening mee kunnen houden? ",
+    "displayTitle": "Zijn er nog bijzonderheden waar we in de training rekening mee kunnen houden? ",
+    "body": "",
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": true,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_tutor": {
+      "_isInherited": true,
+      "_type": "notify",
+      "_classes": "",
+      "_hasNotifyBottomButton": false,
+      "_button": {
+        "text": "{{_globals._extensions._tutor.hideFeedback}}",
+        "ariaLabel": "{{_globals._extensions._tutor.hideFeedback}}"
+      }
+    },
+    "_mentor": {
+      "_isEnabled": false,
+      "_registeredMentors": []
+    },
+    "instruction": "Indien je deze liever één op één met de trainer deelt is dat natuurlijk ook prima.",
+    "_canShowModelAnswer": false,
+    "_canShowMarking": false,
+    "placeholder": "",
+    "_allowedCharacters": 500,
+    "remainingCharactersText": "resterende karakters",
+    "_recordInteraction": true,
+    "modelAnswer": "<p>.</p>",
+    "savedMessage": "Changes saved",
+    "_buttons": {
+      "_submit": {
+        "buttonText": "",
+        "ariaLabel": ""
+      },
+      "_showCorrectAnswer": {
+        "buttonText": "Show model answer",
+        "ariaLabel": "Show model answer (button)"
+      },
+      "_hideCorrectAnswer": {
+        "buttonText": "Hide model answer",
+        "ariaLabel": "Hide model answer (button)"
+      },
+      "_showFeedback": {
+        "buttonText": "",
+        "ariaLabel": ""
+      },
+      "_reset": {
+        "buttonText": "Reset",
+        "ariaLabel": "Reset"
+      }
+    }
+  }
+]

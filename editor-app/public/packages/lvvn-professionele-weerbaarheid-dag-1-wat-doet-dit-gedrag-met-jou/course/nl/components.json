@@ -1,0 +1,1134 @@
+[
+  {
+    "_id": "69eb2ce7bf67b169629278ea",
+    "_type": "component",
+    "_component": "text",
+    "_layout": "full",
+    "_classes": "",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_isHidden": false,
+    "_isVisible": true,
+    "_isResetOnRevisit": "false",
+    "_ariaLevel": 0,
+    "_disableAccessibilityState": false,
+    "_parentId": "69eb2ce6bf67b1696292788f",
+    "title": "Text",
+    "displayTitle": "",
+    "body": "<p>Als een agrarisch ondernemer emotioneel of agressief wordt, kan dit bij jou als professional lichamelijke reacties veroorzaken. Hierdoor kun je misschien niet meer bewust of professioneel reageren.</p>",
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_tutor": {
+      "_isInherited": true,
+      "_type": "notify",
+      "_classes": "",
+      "_hasNotifyBottomButton": false,
+      "_button": {
+        "text": "{{_globals._extensions._tutor.hideFeedback}}",
+        "ariaLabel": "{{_globals._extensions._tutor.hideFeedback}}"
+      }
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": true,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_mentor": {
+      "_isEnabled": false,
+      "_registeredMentors": []
+    },
+    "instruction": ""
+  },
+  {
+    "_id": "69eb2ce7bf67b169629278ec",
+    "_type": "component",
+    "_component": "mcq",
+    "_layout": "full",
+    "_classes": "",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_isHidden": false,
+    "_isVisible": true,
+    "_isResetOnRevisit": "false",
+    "_ariaLevel": 0,
+    "_disableAccessibilityState": false,
+    "_parentId": "69eb2ce6bf67b16962927891",
+    "title": "Wat bemerk je bij jezelf als je spanning ervaart tijdens een gesprek?",
+    "displayTitle": "Wat bemerk je bij jezelf als je spanning ervaart tijdens een gesprek?",
+    "body": "",
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": true,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_mentor": {
+      "_isEnabled": false,
+      "_registeredMentors": []
+    },
+    "_tutor": {
+      "_isInherited": true,
+      "_type": "notify",
+      "_classes": "",
+      "_hasNotifyBottomButton": false,
+      "_button": {
+        "text": "{{_globals._extensions._tutor.hideFeedback}}",
+        "ariaLabel": "{{_globals._extensions._tutor.hideFeedback}}"
+      }
+    },
+    "instruction": "",
+    "ariaQuestion": "",
+    "_items": [
+      {
+        "text": "Verhoogde hartslag",
+        "_shouldBeSelected": true,
+        "_isPartlyCorrect": false,
+        "feedback": "",
+        "_score": 0
+      },
+      {
+        "text": "Verhoogde temperatuur",
+        "_shouldBeSelected": true,
+        "_isPartlyCorrect": false,
+        "feedback": "",
+        "_score": 0
+      },
+      {
+        "text": "Hoge ademhaling",
+        "_shouldBeSelected": true,
+        "_isPartlyCorrect": false,
+        "feedback": "",
+        "_score": 0
+      },
+      {
+        "text": "Zweten",
+        "_shouldBeSelected": true,
+        "_isPartlyCorrect": false,
+        "feedback": "",
+        "_score": 0
+      },
+      {
+        "text": "Gespannen spieren",
+        "_shouldBeSelected": true,
+        "_isPartlyCorrect": false,
+        "feedback": "",
+        "_score": 0
+      },
+      {
+        "text": "Niet meer uit je woorden komen",
+        "_shouldBeSelected": true,
+        "_isPartlyCorrect": false,
+        "feedback": "",
+        "_score": 0
+      },
+      {
+        "text": "Alle bovenstaande reacties, maar er zijn nog meer uitingen",
+        "_shouldBeSelected": true,
+        "_isPartlyCorrect": false,
+        "feedback": "",
+        "_score": 0
+      }
+    ],
+    "_attempts": 1,
+    "_canShowModelAnswer": false,
+    "_canShowFeedback": true,
+    "_canShowMarking": false,
+    "_shouldDisplayAttempts": false,
+    "_isRandom": false,
+    "_recordInteraction": true,
+    "_hasItemScoring": false,
+    "_questionWeight": 1,
+    "_selectable": 6,
+    "_feedback": {
+      "title": "",
+      "correct": "<p>Dit is inderdaad een uiting van spanning. Eigenlijk zijn alle opties goed. Er zijn nog meer voorbeelden hoe spanning zich kan uiten. Hoe zit dat voor jou? Leer jezelf kennen en weet hoe spanning bij jou zich openbaart.</p>",
+      "_incorrect": {
+        "final": "<p>Dit is inderdaad een uiting van spanning. Eigenlijk zijn alle opties goed. Er zijn nog meer voorbeelden hoe spanning zich kan uiten. Hoe zit dat voor jou? Leer jezelf kennen en weet hoe spanning bij jou zich openbaart.</p>",
+        "notFinal": ""
+      },
+      "_partlyCorrect": {
+        "final": "",
+        "notFinal": ""
+      }
+    },
+    "_buttons": {
+      "_submit": {
+        "buttonText": "Feedback",
+        "ariaLabel": "Feedback"
+      },
+      "_reset": {
+        "buttonText": "",
+        "ariaLabel": ""
+      },
+      "_showCorrectAnswer": {
+        "buttonText": "",
+        "ariaLabel": ""
+      },
+      "_hideCorrectAnswer": {
+        "buttonText": "",
+        "ariaLabel": ""
+      },
+      "_showFeedback": {
+        "buttonText": "",
+        "ariaLabel": ""
+      },
+      "remainingAttemptsText": "",
+      "remainingAttemptText": ""
+    }
+  },
+  {
+    "_id": "69eb2ce7bf67b169629278ee",
+    "_type": "component",
+    "_component": "text",
+    "_layout": "full",
+    "_classes": "",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_isHidden": false,
+    "_isVisible": true,
+    "_isResetOnRevisit": "false",
+    "_ariaLevel": 0,
+    "_disableAccessibilityState": false,
+    "_parentId": "69eb2ce6bf67b16962927893",
+    "title": "Text",
+    "displayTitle": "",
+    "body": "<p>Op de volgende pagina's leggen we uit waar deze reacties vandaan komen en hoe je er zelf invloed op kunt hebben.</p>",
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": true,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_mentor": {
+      "_isEnabled": false,
+      "_registeredMentors": []
+    },
+    "_tutor": {
+      "_isInherited": true,
+      "_type": "notify",
+      "_classes": "",
+      "_hasNotifyBottomButton": false,
+      "_button": {
+        "text": "{{_globals._extensions._tutor.hideFeedback}}",
+        "ariaLabel": "{{_globals._extensions._tutor.hideFeedback}}"
+      }
+    },
+    "instruction": ""
+  },
+  {
+    "_id": "69eb2ce7bf67b169629278f0",
+    "_type": "component",
+    "_component": "hotgraphic",
+    "_layout": "full",
+    "_classes": "",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_isHidden": false,
+    "_isVisible": true,
+    "_isResetOnRevisit": "false",
+    "_ariaLevel": 0,
+    "_disableAccessibilityState": false,
+    "_parentId": "69eb2ce6bf67b16962927895",
+    "title": "Klik op een vraagteken",
+    "displayTitle": "",
+    "body": "",
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": true,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_mentor": {
+      "_isEnabled": false,
+      "_registeredMentors": []
+    },
+    "_tutor": {
+      "_isInherited": true,
+      "_type": "notify",
+      "_classes": "",
+      "_hasNotifyBottomButton": false,
+      "_button": {
+        "text": "{{_globals._extensions._tutor.hideFeedback}}",
+        "ariaLabel": "{{_globals._extensions._tutor.hideFeedback}}"
+      }
+    },
+    "instruction": "",
+    "_setCompletionOn": "inview",
+    "_graphic": {
+      "src": "course/nl/assets/64da2cb710312ab341450712.png",
+      "alt": "",
+      "attribution": ""
+    },
+    "mobileBody": "",
+    "mobileInstruction": "",
+    "_isMobileTextBelowImage": false,
+    "_hidePagination": true,
+    "_canCycleThroughPagination": true,
+    "_isNarrativeOnMobile": true,
+    "_useNumberedPins": false,
+    "_useGraphicsAsPins": false,
+    "_isRound": false,
+    "_items": [
+      {
+        "title": "Oorzaak en gevolg",
+        "_ariaLevel": 0,
+        "body": "<p>Dit deel van je brein helpt je met dingen zoals oorzaak en gevolg begrijpen, vaardigheden die je hebt geleerd, en taal. Als dit deel genoeg zuurstof krijgt, kun je bewust nadenken over je gedrag en wat er kan gebeuren. Je kiest dan bewust hoe je reageert en kunt professioneel handelen. Dit noemen we de Neocortex.</p>",
+        "strapline": "Oorzaak en gevolg",
+        "_imageAlignment": "right",
+        "_graphic": {
+          "src": "course/nl/assets/66e196da988c30b1df1f2a3b.png",
+          "alt": "",
+          "attribution": "",
+          "_classes": ""
+        },
+        "_tooltip": {
+          "_isEnabled": false,
+          "text": "{{ariaLabel}}"
+        },
+        "_pin": {
+          "src": "course/nl/assets/66e1945480b4a65eec4f0960.svg",
+          "alt": ""
+        },
+        "_classes": "",
+        "_left": 32.38594667318983,
+        "_top": 15.354197821245982
+      },
+      {
+        "title": "Aansturen verwerken",
+        "_ariaLevel": 0,
+        "body": "<p>Veel van je gedrag gebeurt automatisch en zonder dat je er bewust over nadenkt. Bijvoorbeeld, je hoeft niet elke keer na te denken over hoe je je veters strikt, dat gaat vanzelf. In je emotionele brein zit ook de amygdala, die reageert wanneer er gevaar dreigt. Je reageert dan op basis van je eigen normen of voorkeuren.&nbsp;</p><p>De amygdala helpt bij het aansturen en verwerken van emoties zoals angst, boosheid, plezier en motivatie. Het is onderdeel van het limbisch systeem en zorgt er ook voor dat herinneringen worden opgeslagen in de hersenen.</p>",
+        "strapline": "",
+        "_imageAlignment": "right",
+        "_graphic": {
+          "src": "course/nl/assets/66e196f0cdb69ffe24572661.png",
+          "alt": "",
+          "attribution": "",
+          "_classes": ""
+        },
+        "_tooltip": {
+          "_isEnabled": false,
+          "text": "{{ariaLabel}}"
+        },
+        "_pin": {
+          "src": "course/nl/assets/66e1946545f4beb6e27cb0dd.svg",
+          "alt": ""
+        },
+        "_classes": "",
+        "_left": 44.22394814090019,
+        "_top": 29.561625323444023
+      },
+      {
+        "title": "Instincten en reflexen",
+        "_ariaLevel": 0,
+        "body": "<p>Dit is het oudste deel van je hersenen. Het gaat over instincten en reflexen: je reageert voordat je erover na kunt denken. Het draait om vechten, vluchten of stil blijven staan, allemaal om te overleven. In dat moment kun je niet handelen vanuit andere delen van je hersenen. Dit noemen we ook wel het Reptielenbrein.</p>",
+        "strapline": "Instincten en reflexen",
+        "_imageAlignment": "right",
+        "_graphic": {
+          "src": "course/nl/assets/66e19704c6ba4b4004e5c2cf.png",
+          "alt": "",
+          "attribution": "",
+          "_classes": ""
+        },
+        "_tooltip": {
+          "_isEnabled": false,
+          "text": "{{ariaLabel}}"
+        },
+        "_pin": {
+          "src": "course/nl/assets/66e1945480b4a65eec4f0960.svg",
+          "alt": ""
+        },
+        "_classes": "",
+        "_left": 53.322223581213315,
+        "_top": 47.56552794330931
+      }
+    ]
+  },
+  {
+    "_id": "69eb2ce7bf67b169629278f2",
+    "_type": "component",
+    "_component": "text",
+    "_layout": "full",
+    "_classes": "",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_isHidden": false,
+    "_isVisible": true,
+    "_isResetOnRevisit": "false",
+    "_ariaLevel": 0,
+    "_disableAccessibilityState": false,
+    "_parentId": "69eb2ce6bf67b16962927897",
+    "title": "Text",
+    "displayTitle": "",
+    "body": "<p>We hebben het nu gehad over emotioneel gedrag en over hoe jij spanning ervaart. We gaan nu dieper in op spanning in spannende situaties. Vaak vertonen we gedrag onbewust en vanuit het emotionele brein. Bij direct gevaar, zoals bij overleven, handelen we zonder eerst na te denken en brengen we onszelf in veiligheid.&nbsp;</p>",
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": true,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_tutor": {
+      "_isInherited": true,
+      "_type": "notify",
+      "_classes": "",
+      "_hasNotifyBottomButton": false,
+      "_button": {
+        "text": "{{_globals._extensions._tutor.hideFeedback}}",
+        "ariaLabel": "{{_globals._extensions._tutor.hideFeedback}}"
+      }
+    },
+    "instruction": ""
+  },
+  {
+    "_id": "69eb2ce7bf67b169629278f4",
+    "_type": "component",
+    "_component": "vimeo",
+    "_layout": "full",
+    "_classes": "",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_isHidden": false,
+    "_isVisible": true,
+    "_isResetOnRevisit": "false",
+    "_ariaLevel": 0,
+    "_disableAccessibilityState": false,
+    "_parentId": "69eb2ce6bf67b16962927899",
+    "title": "Vimeo",
+    "displayTitle": "",
+    "body": "",
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": true,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_tutor": {
+      "_isInherited": true,
+      "_type": "notify",
+      "_classes": "",
+      "_hasNotifyBottomButton": false,
+      "_button": {
+        "text": "{{_globals._extensions._tutor.hideFeedback}}",
+        "ariaLabel": "{{_globals._extensions._tutor.hideFeedback}}"
+      }
+    },
+    "_mentor": {
+      "_isEnabled": false,
+      "_registeredMentors": []
+    },
+    "instruction": "",
+    "_setCompletionOn": "play",
+    "_media": {
+      "_source": "https://vimeo.com/973886845/83a54c4dd5?share=copy",
+      "_autoplay": false,
+      "_loop": false,
+      "_pauseWhenOffScreen": false
+    },
+    "_transcript": {
+      "_setCompletionOnView": true,
+      "_inlineTranscript": false,
+      "_externalTranscript": false,
+      "inlineTranscriptButton": "",
+      "inlineTranscriptCloseButton": "",
+      "inlineTranscriptBody": "",
+      "transcriptLinkButton": "",
+      "transcriptLink": ""
+    }
+  },
+  {
+    "_id": "69eb2ce7bf67b169629278f6",
+    "_type": "component",
+    "_component": "flipcard",
+    "_layout": "full",
+    "_classes": "",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_isHidden": false,
+    "_isVisible": true,
+    "_isResetOnRevisit": "false",
+    "_ariaLevel": 0,
+    "_disableAccessibilityState": false,
+    "_parentId": "69eb2ce6bf67b1696292789b",
+    "title": "Flipcard",
+    "displayTitle": "",
+    "body": "",
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": true,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_tutor": {
+      "_isInherited": true,
+      "_type": "notify",
+      "_classes": "",
+      "_hasNotifyBottomButton": false,
+      "_button": {
+        "text": "{{_globals._extensions._tutor.hideFeedback}}",
+        "ariaLabel": "{{_globals._extensions._tutor.hideFeedback}}"
+      }
+    },
+    "_mentor": {
+      "_isEnabled": false,
+      "_registeredMentors": []
+    },
+    "instruction": "Klik op de plaatjes voor uitleg",
+    "_flipType": "allFlip",
+    "_flipTime": 400,
+    "_items": [
+      {
+        "_flipDirection": "horizontal",
+        "frontImage": {
+          "alt": "",
+          "src": "course/nl/assets/66b0a41b5ef817bc9ea42632.svg"
+        },
+        "backTitle": "Vechten",
+        "backBody": "<p>Een grote mond opzetten, schreeuwen, (terug) dreigen, aanraken.</p>"
+      },
+      {
+        "_flipDirection": "horizontal",
+        "frontImage": {
+          "alt": "Vluchten",
+          "src": "course/nl/assets/66b0a46ffac48bc0c7b126cc.svg"
+        },
+        "backTitle": "Vluchten",
+        "backBody": "<p>Weglopen, verschuilen achter voorschriften, bezwijken onder de druk door beloftes te doen, toegeven.</p>"
+      },
+      {
+        "_flipDirection": "horizontal",
+        "frontImage": {
+          "alt": "Verstarren",
+          "src": "course/nl/assets/66b0a47c0a539d1a6799c9c1.svg"
+        },
+        "backTitle": "Verstarren",
+        "backBody": "<p>Ineenkrimpen, geen woord meer uitbrengen.</p>"
+      }
+    ]
+  },
+  {
+    "_id": "69eb2ce7bf67b169629278f8",
+    "_type": "component",
+    "_component": "text",
+    "_layout": "full",
+    "_classes": "",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_isHidden": false,
+    "_isVisible": true,
+    "_isResetOnRevisit": "false",
+    "_ariaLevel": 0,
+    "_disableAccessibilityState": false,
+    "_parentId": "69eb2ce6bf67b1696292789d",
+    "title": "Text",
+    "displayTitle": "",
+    "body": "<p>Bij spanning kan je dus verschillende fysieke reacties krijgen. Zoals verhoogde hartslag, zweten etc.</p><p>Deze zijn onder te verdelen in 4 hoofdgroepen te weten:</p><ul><li><strong>D</strong>enken&nbsp;</li><li><strong>A</strong>demhaling&nbsp;</li><li><strong>S</strong>pierspanning&nbsp;</li><li><strong>H</strong>ouding&nbsp;</li></ul><p>Deze reacties kun je goed onthouden door het volgende ezelsbruggetje: <strong>DASH</strong>.</p><p>Hieronder lees je per letter wat dit inhoudt en hoe je deze kunt beïnvloeden. Daarnaast vind je een korte oefening over iedere letter.</p><p>&nbsp;</p><p>&nbsp;</p><h5><strong>LET OP: Doorloop alle oefeningen en het audiofragement om deze pagina af te ronden.</strong></h5><p>&nbsp;</p>",
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": true,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_mentor": {
+      "_isEnabled": false,
+      "_registeredMentors": []
+    },
+    "_tutor": {
+      "_isInherited": true,
+      "_type": "notify",
+      "_classes": "",
+      "_hasNotifyBottomButton": false,
+      "_button": {
+        "text": "{{_globals._extensions._tutor.hideFeedback}}",
+        "ariaLabel": "{{_globals._extensions._tutor.hideFeedback}}"
+      }
+    },
+    "instruction": ""
+  },
+  {
+    "_id": "69eb2ce7bf67b169629278fa",
+    "_type": "component",
+    "_component": "text",
+    "_layout": "full",
+    "_classes": "",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_isHidden": false,
+    "_isVisible": true,
+    "_isResetOnRevisit": "false",
+    "_ariaLevel": 0,
+    "_disableAccessibilityState": false,
+    "_parentId": "69eb2ce6bf67b1696292789f",
+    "title": "Text",
+    "displayTitle": "",
+    "body": "<p>Ben jij je bewust van jouw gedachten als je in gesprek gaat of bent met iemand? Negatieve gedachten hebben namelijk grote invloed op jouw houding en gedrag. Wanneer jij je hier meer bewust van bent, kun je negatieve gedachten vervangen door meer realistische of positieve(re) gedachten. Hierdoor ben je meer ontspannen en ben je beter in staat om professioneel te handelen.</p>",
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": true,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_mentor": {
+      "_isEnabled": false,
+      "_registeredMentors": []
+    },
+    "_tutor": {
+      "_isInherited": true,
+      "_type": "notify",
+      "_classes": "",
+      "_hasNotifyBottomButton": false,
+      "_button": {
+        "text": "{{_globals._extensions._tutor.hideFeedback}}",
+        "ariaLabel": "{{_globals._extensions._tutor.hideFeedback}}"
+      }
+    },
+    "instruction": ""
+  },
+  {
+    "_id": "69eb2ce7bf67b169629278fc",
+    "_type": "component",
+    "_component": "accordion",
+    "_layout": "full",
+    "_classes": "",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_isHidden": false,
+    "_isVisible": true,
+    "_isResetOnRevisit": "false",
+    "_ariaLevel": 0,
+    "_disableAccessibilityState": false,
+    "_parentId": "69eb2ce7bf67b169629278a1",
+    "title": "Accordion",
+    "displayTitle": "",
+    "body": "",
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": true,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_tutor": {
+      "_isInherited": true,
+      "_type": "notify",
+      "_classes": "",
+      "_hasNotifyBottomButton": false,
+      "_button": {
+        "text": "{{_globals._extensions._tutor.hideFeedback}}",
+        "ariaLabel": "{{_globals._extensions._tutor.hideFeedback}}"
+      }
+    },
+    "_mentor": {
+      "_isEnabled": false,
+      "_registeredMentors": []
+    },
+    "instruction": "",
+    "_setCompletionOn": "allItems",
+    "_items": [
+      {
+        "title": "Positieve gedachten",
+        "body": "<p>Deze gedachten zijn helpend&nbsp;</p><ul><li>\"Ik ben opgeleid en kan omgaan met divers gedrag.\"&nbsp;</li><li>\"Mensen mogen emotioneel zijn.\"&nbsp;</li><li>\"Die persoon heeft het moeilijk.\"</li></ul>",
+        "_imageAlignment": "left",
+        "_graphic": {
+          "alt": "",
+          "src": "course/nl/assets/6512e1d2f4e526e6a2be4b9c.png",
+          "attribution": ""
+        },
+        "_classes": ""
+      },
+      {
+        "title": "Negatieve gedachten",
+        "body": "<p>Deze gedachten zijn niet helpend&nbsp;</p><ul><li>\"Ojee, dit wordt een spannend gesprek.\"&nbsp;</li><li>\"Dit gaan ze niet leuk vinden.\"&nbsp;</li><li>\"Wat een zeurkous\"</li></ul>",
+        "_imageAlignment": "left",
+        "_graphic": {
+          "alt": "",
+          "src": "course/nl/assets/6512e1e1d9706aa6208b6702.png",
+          "attribution": ""
+        },
+        "_classes": ""
+      }
+    ],
+    "_shouldCollapseItems": true,
+    "_shouldExpandFirstItem": false
+  },
+  {
+    "_id": "69eb2ce7bf67b169629278fe",
+    "_type": "component",
+    "_component": "text",
+    "_layout": "left",
+    "_classes": "",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_isHidden": false,
+    "_isVisible": true,
+    "_isResetOnRevisit": "false",
+    "_ariaLevel": 0,
+    "_disableAccessibilityState": false,
+    "_parentId": "69eb2ce7bf67b169629278a3",
+    "title": "Text",
+    "displayTitle": "",
+    "body": "<p>Door je aandacht te leggen bij je ademhaling kun je controle krijgen over de spanning die je voelt. Probeer dit maar eens:</p><ol><li>Adem rustig diep in door je neus</li><li>Bij inademing gaat je buik naar buiten</li><li>Houd je adem kort vast</li><li>Laat je adem los en adem uit</li></ol><p>Op deze manier gebruik je jouw ademhaling zo efficiënt mogelijk, daalt je hartslag en ben je beter in staat rustig na te denken.</p>",
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": true,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_tutor": {
+      "_isInherited": true,
+      "_type": "notify",
+      "_classes": "",
+      "_hasNotifyBottomButton": false,
+      "_button": {
+        "text": "{{_globals._extensions._tutor.hideFeedback}}",
+        "ariaLabel": "{{_globals._extensions._tutor.hideFeedback}}"
+      }
+    },
+    "_mentor": {
+      "_isEnabled": false,
+      "_registeredMentors": []
+    },
+    "instruction": ""
+  },
+  {
+    "_id": "69eb2ce7bf67b16962927900",
+    "_type": "component",
+    "_component": "media",
+    "_layout": "right",
+    "_classes": "",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_isHidden": false,
+    "_isVisible": true,
+    "_isResetOnRevisit": "false",
+    "_ariaLevel": 0,
+    "_disableAccessibilityState": false,
+    "_parentId": "69eb2ce7bf67b169629278a3",
+    "title": "Oefening ademhaling",
+    "displayTitle": "Oefening ademhaling",
+    "body": "<p>Adem mee met het geluidsfragment. Haal 3x rustig adem (in en uit) en focus op jouw diepe buikademhaling. Wat levert dit op? Hoe voelt jouw lijf na een aantal maal buikademhaling te hebben toegepast?&nbsp;</p>",
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": true,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_tutor": {
+      "_isInherited": true,
+      "_type": "notify",
+      "_classes": "",
+      "_hasNotifyBottomButton": false,
+      "_button": {
+        "text": "{{_globals._extensions._tutor.hideFeedback}}",
+        "ariaLabel": "{{_globals._extensions._tutor.hideFeedback}}"
+      }
+    },
+    "_mentor": {
+      "_isEnabled": false,
+      "_registeredMentors": []
+    },
+    "instruction": "",
+    "_media": {
+      "mp4": "",
+      "ogv": "",
+      "webm": "",
+      "mp3": "course/nl/assets/64d3852a3f913452eeac4c47.mp3",
+      "source": "",
+      "type": null,
+      "poster": "",
+      "cc": []
+    },
+    "_setCompletionOn": "play",
+    "_useClosedCaptions": false,
+    "_startLanguage": "en",
+    "_showVolumeControl": false,
+    "_startVolume": "80%",
+    "_allowFullScreen": false,
+    "_aspectRatio": "landscape",
+    "_pauseWhenOffScreen": false,
+    "_playsinline": false,
+    "_preventForwardScrubbing": false,
+    "_offsetMediaControls": false,
+    "_transcript": {
+      "_setCompletionOnView": true,
+      "_inlineTranscript": false,
+      "_externalTranscript": false,
+      "inlineTranscriptButton": "",
+      "inlineTranscriptCloseButton": "",
+      "inlineTranscriptBody": "",
+      "transcriptLinkButton": "",
+      "transcriptLink": ""
+    },
+    "_playerOptions": null
+  },
+  {
+    "_id": "69eb2ce7bf67b16962927902",
+    "_type": "component",
+    "_component": "text",
+    "_layout": "left",
+    "_classes": "",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_isHidden": false,
+    "_isVisible": true,
+    "_isResetOnRevisit": "false",
+    "_ariaLevel": 0,
+    "_disableAccessibilityState": false,
+    "_parentId": "69eb2ce7bf67b169629278a5",
+    "title": "Text",
+    "displayTitle": "",
+    "body": "<p>Je spieren kunnen zich onbewust aanspannen als je in een spannende situatie zit. Dit komt vaak voor in je gezicht (zoals je kaken op elkaar klemmen, fronzen) maar ook regelmatig in andere spieren in je lichaam (zoals je nek, schouders, borst, billen of knieën). Meestal heb je dit pas door wanneer je langdurig in spanning zit.</p><p>Je kunt je spierspanning beïnvloeden door even kort in beweging te komen: door bijvoorbeeld anders te gaan zitten of even te gaan staan. Probeer regelmatig te checken of je spanning in jouw lijf voelt. Als dit zo is, probeer dan eens deze spieren te ontspannen door te bewegen.</p>",
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": true,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_tutor": {
+      "_isInherited": true,
+      "_type": "notify",
+      "_classes": "",
+      "_hasNotifyBottomButton": false,
+      "_button": {
+        "text": "{{_globals._extensions._tutor.hideFeedback}}",
+        "ariaLabel": "{{_globals._extensions._tutor.hideFeedback}}"
+      }
+    },
+    "_mentor": {
+      "_isEnabled": false,
+      "_registeredMentors": []
+    },
+    "instruction": ""
+  },
+  {
+    "_id": "69eb2ce7bf67b16962927904",
+    "_type": "component",
+    "_component": "openTextInput",
+    "_layout": "right",
+    "_classes": "",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_isHidden": false,
+    "_isVisible": true,
+    "_isResetOnRevisit": "false",
+    "_ariaLevel": 0,
+    "_disableAccessibilityState": false,
+    "_parentId": "69eb2ce7bf67b169629278a5",
+    "title": "Oefening spierspanning",
+    "displayTitle": "Oefening spierspanning",
+    "body": "<p>Loop in gedachten alle grote spiergroepen in jouw lijf langs om te ervaren of je spanning voelt. Waar in je lichaam ervaar je spanning?</p>",
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": true,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_mentor": {
+      "_isEnabled": false,
+      "_registeredMentors": []
+    },
+    "_tutor": {
+      "_isInherited": true,
+      "_type": "notify",
+      "_classes": "",
+      "_hasNotifyBottomButton": false,
+      "_button": {
+        "text": "{{_globals._extensions._tutor.hideFeedback}}",
+        "ariaLabel": "{{_globals._extensions._tutor.hideFeedback}}"
+      }
+    },
+    "instruction": "",
+    "_canShowModelAnswer": false,
+    "_canShowMarking": false,
+    "placeholder": "",
+    "_allowedCharacters": 500,
+    "remainingCharactersText": "resterende karakters",
+    "_recordInteraction": true,
+    "modelAnswer": "<p>.</p>",
+    "savedMessage": "Changes saved",
+    "_buttons": {
+      "_submit": {
+        "buttonText": "",
+        "ariaLabel": ""
+      },
+      "_showCorrectAnswer": {
+        "buttonText": "Show model answer",
+        "ariaLabel": "Show model answer (button)"
+      },
+      "_hideCorrectAnswer": {
+        "buttonText": "Hide model answer",
+        "ariaLabel": "Hide model answer (button)"
+      },
+      "_showFeedback": {
+        "buttonText": "",
+        "ariaLabel": ""
+      },
+      "_reset": {
+        "buttonText": "Reset",
+        "ariaLabel": "Reset"
+      }
+    }
+  },
+  {
+    "_id": "69eb2ce7bf67b16962927906",
+    "_type": "component",
+    "_component": "text",
+    "_layout": "left",
+    "_classes": "",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_isHidden": false,
+    "_isVisible": true,
+    "_isResetOnRevisit": "false",
+    "_ariaLevel": 0,
+    "_disableAccessibilityState": false,
+    "_parentId": "69eb2ce7bf67b169629278a7",
+    "title": "Text",
+    "displayTitle": "",
+    "body": "<p>Als laatste heeft ook jouw lichaamshouding invloed op hoe een gesprek kan verlopen. Met een ontspannen en flexibele houding ben je beter in staat om professioneel te reageren in een gesprek. Daarnaast ziet ook de persoon tegenover je dat je meer ontspannen bent. Wat is dan een ontspannen en flexibele lichaamshouding?&nbsp;</p><ul><li><strong>Stevig staan</strong>. Span niet al je spieren aan, neem een flexibele houding aan. Dat houdt in: knieën niet op slot, maar een beetje gebogen.</li><li><strong>Toon een open houding. </strong>Je kan bijvoorbeeld je armen losjes op je schoot houden, eventueel met je handpalmen open.&nbsp;</li><li><strong>Ontspan je gezicht.</strong> Als je bijvoorbeeld door spanning blijft glimlachen tijdens de frustratie van een ander, kan de spanning snel oplopen. Het is ook goed om af en toe het oogcontact te verbreken.</li></ul>",
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": true,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_tutor": {
+      "_isInherited": true,
+      "_type": "notify",
+      "_classes": "",
+      "_hasNotifyBottomButton": false,
+      "_button": {
+        "text": "{{_globals._extensions._tutor.hideFeedback}}",
+        "ariaLabel": "{{_globals._extensions._tutor.hideFeedback}}"
+      }
+    },
+    "_mentor": {
+      "_isEnabled": false,
+      "_registeredMentors": []
+    },
+    "instruction": ""
+  },
+  {
+    "_id": "69eb2ce7bf67b16962927908",
+    "_type": "component",
+    "_component": "openTextInput",
+    "_layout": "right",
+    "_classes": "",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_isHidden": false,
+    "_isVisible": true,
+    "_isResetOnRevisit": "false",
+    "_ariaLevel": 0,
+    "_disableAccessibilityState": false,
+    "_parentId": "69eb2ce7bf67b169629278a7",
+    "title": "Oefening houding",
+    "displayTitle": "Oefening houding",
+    "body": "<p>Beschrijf eens een situatie waarin jij denkt dat jouw lichaamshouding wel of niet bijdroeg aan het verlagen van de spanning tijdens een gesprek:</p>",
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": true,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_tutor": {
+      "_isInherited": true,
+      "_type": "notify",
+      "_classes": "",
+      "_hasNotifyBottomButton": false,
+      "_button": {
+        "text": "{{_globals._extensions._tutor.hideFeedback}}",
+        "ariaLabel": "{{_globals._extensions._tutor.hideFeedback}}"
+      }
+    },
+    "_mentor": {
+      "_isEnabled": false,
+      "_registeredMentors": []
+    },
+    "instruction": "",
+    "_canShowModelAnswer": false,
+    "_canShowMarking": false,
+    "placeholder": "",
+    "_allowedCharacters": 500,
+    "remainingCharactersText": "resterende karakters",
+    "_recordInteraction": true,
+    "modelAnswer": "<p>.</p>",
+    "savedMessage": "Changes saved",
+    "_buttons": {
+      "_submit": {
+        "buttonText": "",
+        "ariaLabel": ""
+      },
+      "_showCorrectAnswer": {
+        "buttonText": "Show model answer",
+        "ariaLabel": "Show model answer (button)"
+      },
+      "_hideCorrectAnswer": {
+        "buttonText": "Hide model answer",
+        "ariaLabel": "Hide model answer (button)"
+      },
+      "_showFeedback": {
+        "buttonText": "",
+        "ariaLabel": ""
+      },
+      "_reset": {
+        "buttonText": "Reset",
+        "ariaLabel": "Reset"
+      }
+    }
+  },
+  {
+    "_id": "69eb2ce7bf67b16962927928",
+    "_type": "component",
+    "_component": "text",
+    "_layout": "full",
+    "_classes": "",
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_isHidden": false,
+    "_isVisible": true,
+    "_isResetOnRevisit": "false",
+    "_ariaLevel": 0,
+    "_disableAccessibilityState": false,
+    "_parentId": "69eb2ce7bf67b169629278c3",
+    "title": "Text",
+    "displayTitle": "",
+    "body": "<p>Deze reacties komen vanuit je brein. Om dit beter te begrijpen, gaan we er wat dieper op in.</p>",
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": true,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_mentor": {
+      "_isEnabled": false,
+      "_registeredMentors": []
+    },
+    "_tutor": {
+      "_isInherited": true,
+      "_type": "notify",
+      "_classes": "",
+      "_hasNotifyBottomButton": false,
+      "_button": {
+        "text": "{{_globals._extensions._tutor.hideFeedback}}",
+        "ariaLabel": "{{_globals._extensions._tutor.hideFeedback}}"
+      }
+    },
+    "instruction": ""
+  }
+]

@@ -1,0 +1,133 @@
+{
+  "_id": "69eb2d51f89c982cebae342b",
+  "_courseId": "69eb2d51f89c982cebae330e",
+  "_completionCriteria": {
+    "_requireContentCompleted": true,
+    "_requireAssessmentCompleted": false,
+    "_submitOnEveryAssessmentAttempt": false,
+    "_shouldSubmitScore": true
+  },
+  "_defaultLanguage": "nl",
+  "_defaultDirection": "ltr",
+  "_accessibility": {
+    "_isEnabled": true,
+    "_isTextProcessorEnabled": true,
+    "_isSkipNavigationEnabled": true,
+    "_ariaLevels": {
+      "_menu": 1,
+      "_menuGroup": 2,
+      "_menuItem": 2,
+      "_page": 1,
+      "_article": 2,
+      "_block": 3,
+      "_component": 4,
+      "_componentItem": 5,
+      "_notify": 1
+    }
+  },
+  "_fixes": {
+    "_imgLazyLoad": true
+  },
+  "screenSize": {
+    "small": 519,
+    "medium": 759,
+    "large": 1024,
+    "xlarge": 1280
+  },
+  "_questionWeight": 1,
+  "_drawer": {
+    "_showEasing": "easeOutQuart",
+    "_hideEasing": "easeInQuart",
+    "_duration": 400
+  },
+  "_generateSourcemap": false,
+  "_forceRouteLocking": true,
+  "_disableAnimationFor": [],
+  "_logging": {
+    "_isEnabled": true,
+    "_level": "debug",
+    "_console": true,
+    "_warnFirstOnly": true
+  },
+  "_scrollingContainer": {
+    "_isEnabled": false,
+    "_limitToSelector": ""
+  },
+  "build": {
+    "strictMode": true,
+    "targets": "",
+    "includes": [
+      "637a0309a0037e354b8c20e7-69eb2d51f89c982cebae330e",
+      "adapt-contrib-pageFooterNavigation",
+      "adapt-contrib-pageLevelProgress",
+      "adapt-contrib-fontawesomeIcons",
+      "adapt-contrib-xapi",
+      "adapt-contrib-assessment",
+      "adapt-contrib-assessmentSingleSubmit",
+      "adapt-contrib-tutor",
+      "adapt-contrib-mentor",
+      "adapt-contrib-references",
+      "adapt-iconReplacement",
+      "adapt-contrib-text",
+      "adapt-contrib-graphic",
+      "adapt-contrib-accordion",
+      "adapt-contrib-openTextInput",
+      "adapt-contrib-narrative"
+    ]
+  },
+  "__v": 1,
+  "_iconReplacement": {
+    "_isEnabled": true,
+    "_items": [
+      {
+        "icon_to_replace": ".nav__home-btn.icon-home",
+        "icon_class": "",
+        "src": "course/nl/assets/66e16fe7810fa1e46e3bf103.svg"
+      },
+      {
+        "icon_to_replace": ".nav__exit-btn",
+        "icon_class": "",
+        "src": "course/nl/assets/66e16fe73660929a83e35742.svg"
+      }
+    ]
+  },
+  "_xapi": {
+    "_isEnabled": true,
+    "_specification": "xAPI",
+    "_activityID": "",
+    "_auID": "1",
+    "_endpoint": "",
+    "_user": "",
+    "_password": "",
+    "_lang": "en-US",
+    "_generateIds": false,
+    "_shouldTrackState": true,
+    "_shouldUseRegistration": true,
+    "_componentBlacklist": "blank,graphic,text",
+    "_coreEvents": {
+      "Adapt": {
+        "router:menu": false,
+        "router:page": true,
+        "questionView:recordInteraction": true,
+        "assessments:complete": true
+      },
+      "contentObjects": {
+        "change:_isComplete": true
+      },
+      "articles": {
+        "change:_isComplete": false
+      },
+      "blocks": {
+        "change:_isComplete": false
+      },
+      "components": {
+        "change:_isComplete": true
+      }
+    },
+    "_lrsFailureBehaviour": "ignore",
+    "_retryConnectionAttempts": 0
+  },
+  "_menuOriginal": "adapt-contrib-cinnamon",
+  "_themeNavigationLogoPosition": "Center",
+  "_themeOriginal": "adapt-contrib-learningpool-salsa"
+}

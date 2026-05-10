@@ -1,0 +1,388 @@
+[
+  {
+    "_id": "69e5da852de257af3c197c5c",
+    "_type": "block",
+    "title": "Block title",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "",
+    "_parentId": "69e5da852de257af3c197bf1",
+    "_trackingId": 0,
+    "_isOptional": false,
+    "_isAvailable": true
+  },
+  {
+    "_id": "69e5da852de257af3c197c5e",
+    "_type": "block",
+    "title": "Block title",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "",
+    "_parentId": "69e5da852de257af3c197bf3",
+    "_trackingId": 1,
+    "_isOptional": false,
+    "_isAvailable": true
+  },
+  {
+    "_id": "69e5da852de257af3c197c60",
+    "_type": "block",
+    "title": "Block title",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "",
+    "_parentId": "69e5da852de257af3c197bf5",
+    "_trackingId": 2,
+    "_isOptional": false,
+    "_isAvailable": true
+  },
+  {
+    "_id": "69e5da852de257af3c197c68",
+    "_type": "block",
+    "title": "Block title",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "",
+    "_parentId": "69e5da852de257af3c197bf9",
+    "_trackingId": 3,
+    "_isOptional": false,
+    "_isAvailable": true
+  },
+  {
+    "_id": "69e5da852de257af3c197c6a",
+    "_type": "block",
+    "title": "Block title",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "",
+    "_parentId": "69e5da852de257af3c197bfb",
+    "_trackingId": 4,
+    "_isOptional": false,
+    "_isAvailable": true
+  },
+  {
+    "_id": "69e5da852de257af3c197c6e",
+    "_type": "block",
+    "title": "Block title",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "",
+    "_parentId": "69e5da852de257af3c197bfd",
+    "_trackingId": 5,
+    "_isOptional": false,
+    "_isAvailable": true
+  },
+  {
+    "_id": "69e5da852de257af3c197c72",
+    "_type": "block",
+    "title": "Block title",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "",
+    "_parentId": "69e5da852de257af3c197bff",
+    "_trackingId": 6,
+    "_isOptional": false,
+    "_isAvailable": true
+  },
+  {
+    "_id": "69e5da852de257af3c197c74",
+    "_type": "block",
+    "title": "Block title",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "",
+    "_parentId": "69e5da852de257af3c197c01",
+    "_trackingId": 7,
+    "_isOptional": false,
+    "_isAvailable": true
+  },
+  {
+    "_id": "69e5da852de257af3c197c84",
+    "_type": "block",
+    "title": "Block title",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "",
+    "_parentId": "69e5da852de257af3c197bf5",
+    "_trackingId": 8,
+    "_isOptional": false,
+    "_isAvailable": true
+  },
+  {
+    "_id": "69e5da852de257af3c197c90",
+    "_type": "block",
+    "title": "Luister naar onderstaand audiofragment en geef antwoord op de stelling.",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "alignEnd mb-1",
+    "_parentId": "69f9b32e7f9785eac1ce9645",
+    "_trackingId": 9,
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": false,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_assessment": {
+      "_quizBankID": 1
+    }
+  },
+  {
+    "_id": "69e5da852de257af3c197c92",
+    "_type": "block",
+    "title": "Block title",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "",
+    "_parentId": "69e5da852de257af3c197c09",
+    "_trackingId": 10,
+    "_isOptional": false,
+    "_isAvailable": true
+  },
+  {
+    "_id": "69e5da852de257af3c197ca2",
+    "_type": "block",
+    "title": "Block title",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "",
+    "_parentId": "69e5da852de257af3c197bf7",
+    "_trackingId": 11,
+    "_isOptional": false,
+    "_isAvailable": true
+  },
+  {
+    "_id": "69e5da852de257af3c197ca4",
+    "_type": "block",
+    "title": "Block title",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "",
+    "_parentId": "69e5da852de257af3c197c0b",
+    "_trackingId": 12,
+    "_isOptional": false,
+    "_isAvailable": true
+  },
+  {
+    "_id": "69e5da852de257af3c197c62",
+    "_type": "block",
+    "title": "Block title",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "alignCenter",
+    "_parentId": "69e5da852de257af3c197bf5",
+    "_trackingId": 13,
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_assessment": {
+      "_quizBankID": 1
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": false,
+      "_isCompletionIndicatorEnabled": false
+    }
+  },
+  {
+    "_id": "69e5da852de257af3c197c64",
+    "_type": "block",
+    "title": "Block title",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "",
+    "_parentId": "69e5da852de257af3c197bf7",
+    "_trackingId": 14,
+    "_isOptional": false,
+    "_isAvailable": true
+  },
+  {
+    "_id": "69e5da852de257af3c197c6c",
+    "_type": "block",
+    "title": "Block title",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "",
+    "_parentId": "69e5da852de257af3c197bfb",
+    "_trackingId": 15,
+    "_isOptional": false,
+    "_isAvailable": true
+  },
+  {
+    "_id": "69e5da852de257af3c197c70",
+    "_type": "block",
+    "title": "Block title - niet zichtbaar",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "",
+    "_parentId": "69e5da852de257af3c197bfd",
+    "_trackingId": 16,
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_assessment": {
+      "_quizBankID": 1
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": false,
+      "_isCompletionIndicatorEnabled": false
+    }
+  },
+  {
+    "_id": "69e5da852de257af3c197c76",
+    "_type": "block",
+    "title": "Block title",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "",
+    "_parentId": "69e5da852de257af3c197c01",
+    "_trackingId": 17,
+    "_isOptional": false,
+    "_isAvailable": true
+  },
+  {
+    "_id": "69e5da852de257af3c197ca6",
+    "_type": "block",
+    "title": "Block title",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "noMT",
+    "_parentId": "69e5da852de257af3c197c0b",
+    "_trackingId": 18,
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_onScreen": {
+      "_isEnabled": false,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "",
+      "_animationDelay": "delay-0.5s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_assessment": {
+      "_quizBankID": 1
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": false,
+      "_isCompletionIndicatorEnabled": false
+    }
+  },
+  {
+    "_id": "69f9b27dac44fd5966695905",
+    "_type": "block",
+    "title": "Block title",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "",
+    "_parentId": "69e5da852de257af3c197bf3",
+    "_trackingId": 19,
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_onScreen": {
+      "_isEnabled": true,
+      "_classes": "",
+      "_percentInviewVertical": 50,
+      "_animationName": "fadeIn",
+      "_animationDelay": "delay-2s",
+      "_animationRepetition": "repeat-1",
+      "_animationSpeed": "slow"
+    },
+    "_pageLevelProgress": {
+      "_isEnabled": false,
+      "_isCompletionIndicatorEnabled": false
+    },
+    "_assessment": {
+      "_quizBankID": 1
+    }
+  },
+  {
+    "_id": "69e5da852de257af3c197c66",
+    "_type": "block",
+    "title": "Block title",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "",
+    "_parentId": "69e5da852de257af3c197bf7",
+    "_trackingId": 20,
+    "_isOptional": false,
+    "_isAvailable": true
+  },
+  {
+    "_id": "69e5da852de257af3c197c78",
+    "_type": "block",
+    "title": "Block title",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "",
+    "_parentId": "69e5da852de257af3c197c01",
+    "_trackingId": 21,
+    "_isOptional": false,
+    "_isAvailable": true
+  },
+  {
+    "_id": "69e5da852de257af3c197ca8",
+    "_type": "block",
+    "title": "Block title",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "",
+    "_parentId": "69e5da852de257af3c197c0b",
+    "_trackingId": 22,
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_assessment": {
+      "_quizBankID": 1
+    }
+  },
+  {
+    "_id": "69e5da852de257af3c197c7a",
+    "_type": "block",
+    "title": "Block title",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "",
+    "_parentId": "69e5da852de257af3c197c01",
+    "_trackingId": 23,
+    "_isOptional": false,
+    "_isAvailable": true
+  },
+  {
+    "_id": "69e5da852de257af3c197caa",
+    "_type": "block",
+    "title": "Block title",
+    "displayTitle": "",
+    "body": "",
+    "_classes": "",
+    "_parentId": "69e5da852de257af3c197c0b",
+    "_trackingId": 24,
+    "_isOptional": false,
+    "_isAvailable": true,
+    "_assessment": {
+      "_quizBankID": 1
+    }
+  }
+]
