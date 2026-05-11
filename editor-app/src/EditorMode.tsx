@@ -9,14 +9,11 @@ import {
 } from 'react';
 import { Editor as TinyMceEditor } from '@tinymce/tinymce-react';
 import {
-  addAssetToZip,
   collectionOrder,
   getCollectionItems,
   parseAdaptPackage,
   serializeAdaptPackage,
   updateCollectionItem,
-  validatePackageMediaReferences,
-  withZip,
   type AdaptCollectionKey,
   type AdaptPackageData,
   type JsonObject,
@@ -94,7 +91,6 @@ const collectionLabels: Record<AdaptCollectionKey, string> = {
 const editableFieldNameMatcher = /title|displaytitle|subtitle|pagebody|body|instruction|text|question|feedback|src|alt|label|caption|description|placeholder|ariaquestion|ariascalename|labelstart|labelend|scalestepprefix|scalestepsuffix|buttontext|correctness/i;
 const blockedLeafFieldMatcher = /^(_id|_type|_component|_parentid|_trackingid|_layout|_classes|_htmlclasses|_arialevel|_attempts|_questionweight|_recordinteraction|_scalestart|_scaleend|_scalestep|_correctanswer|_correctrange|_percentinviewvertical|_animationname|_animationdelay|_animationrepetition|_animationspeed)$/i;
 const blockedBranchMatcher = /^(_onscreen|_tutor|_mentor|_assessment|_pagelevelprogress|_randomisation|_banks|_questions)$/i;
-const mediaAssetKeyMatcher = /^(src|_source|mp3|mp4|webm|ogg|poster|large|small)$/i;
 const tinyMceApiKey = 's9vlz3mgz08edycbn88shrxgd1912w4a6cru2m0920e29b10';
 
 function stripExtension(fileName: string): string {
@@ -299,73 +295,6 @@ function getLastPathKey(path: string): string {
   }
 
   return '';
-}
-
-function isMediaAssetFieldPath(path: string): boolean {
-  const key = getLastPathKey(path);
-  if (mediaAssetKeyMatcher.test(key)) {
-    return true;
-  }
-
-  const normalized = path.toLowerCase();
-  return normalized.includes('_media.') || normalized.includes('_graphic.');
-}
-
-function isExternalResourcePath(value: string): boolean {
-  return /^(https?:|data:|mailto:|tel:|#|\/\/)/i.test(value.trim());
-}
-
-function sanitizeAssetFileName(fileName: string): string {
-  const safeName = fileName
-    .toLowerCase()
-    .replace(/[^a-z0-9._-]+/g, '-')
-    .replace(/-{2,}/g, '-')
-    .replace(/^-+|-+$/g, '');
-
-  return safeName.length > 0 ? safeName : `asset-${Date.now()}`;
-}
-
-function normalizeAssetPath(value: string): string {
-  return value
-    .trim()
-    .split('?')[0]
-    .split('#')[0]
-    .replace(/^\.\//, '')
-    .replace(/^\//, '')
-    .replace(/\\/g, '/');
-}
-
-function buildTargetAssetPath(
-  currentValue: string,
-  languageCode: string,
-  fileName: string,
-): string {
-  const normalizedCurrent = normalizeAssetPath(currentValue);
-  const isLocalAssetPath =
-    normalizedCurrent.includes('/assets/')
-    && !isExternalResourcePath(normalizedCurrent)
-    && !/\{\{[^{}]+\}\}/.test(normalizedCurrent);
-
-  if (isLocalAssetPath) {
-    return normalizedCurrent;
-  }
-
-  return `course/${languageCode}/assets/${Date.now()}-${sanitizeAssetFileName(fileName)}`;
-}
-
-function parseVimeoUrlInput(rawValue: string): URL {
-  const trimmed = rawValue.trim();
-  if (!trimmed) {
-    throw new Error('Vimeo URL mag niet leeg zijn.');
-  }
-
-  const normalized = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
-  const parsed = new URL(normalized);
-  if (!/vimeo\.com$/i.test(parsed.hostname) && !/player\.vimeo\.com$/i.test(parsed.hostname)) {
-    throw new Error('Voer een geldige Vimeo URL in.');
-  }
-
-  return parsed;
 }
 
 function shouldApplyDraftFieldToPreview(fieldPath: string, value: string): boolean {
