@@ -17,7 +17,16 @@ function slugify(value) {
 }
 
 async function cleanOutputRoot() {
-  await fs.rm(outputRoot, { recursive: true, force: true });
+  try {
+    await fs.rm(outputRoot, {
+      recursive: true,
+      force: true,
+      maxRetries: 8,
+      retryDelay: 250,
+    });
+  } catch (error) {
+    console.warn('Waarschuwing: output-map kon niet volledig worden opgeschoond.', error);
+  }
   await fs.mkdir(outputRoot, { recursive: true });
 }
 

@@ -3,8 +3,8 @@
   "private": true,
   "scripts": {
     "build": "npm --prefix editor-app install --include=dev && npm --prefix editor-app run build",
-    "heroku-postbuild": "npm --prefix editor-app install --include=dev && npm --prefix editor-app run build",
-    "start": "serve -s editor-app/dist -l $PORT"
+    "heroku-postbuild": "npm --prefix editor-app install --include=dev && npm --prefix editor-app run extract:examples && npm --prefix editor-app run build",
+    "start": "serve editor-app/dist -l $PORT"
   },
   "dependencies": {
     "serve": "^14.2.4"
