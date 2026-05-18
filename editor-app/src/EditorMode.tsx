@@ -14,6 +14,7 @@ import {
   parseAdaptPackage,
   serializeAdaptPackage,
   updateCollectionItem,
+  writeFieldAtPath,
   type AdaptCollectionKey,
   type AdaptPackageData,
   type JsonObject,
@@ -87,6 +88,244 @@ const collectionLabels: Record<AdaptCollectionKey, string> = {
   blocks: 'Blocks',
   components: 'Componenten',
 };
+
+const collectionChip: Record<AdaptCollectionKey, string> = {
+  course: 'C',
+  contentObjects: 'P',
+  articles: 'A',
+  blocks: 'B',
+  components: 'C',
+};
+
+const collectionChipClass: Record<AdaptCollectionKey, string> = {
+  course: 'tree-type-component',
+  contentObjects: 'tree-type-page',
+  articles: 'tree-type-article',
+  blocks: 'tree-type-block',
+  components: 'tree-type-component',
+};
+
+// ── FieldDef: typed property panel definitions ──────────────────────────────
+
+type FieldKind = 'richtext' | 'text' | 'toggle' | 'number' | 'select' | 'url';
+
+interface SelectOption { value: string; label: string; }
+
+interface FieldDef {
+  kind: FieldKind;
+  path: string;
+  label: string;
+  options?: SelectOption[]; // only for 'select'
+  min?: number;             // only for 'number'
+  placeholder?: string;
+}
+
+interface PropTab {
+  id: string;
+  label: string;
+  fields: FieldDef[];
+}
+
+function field(kind: FieldKind, path: string, label: string, extra?: Partial<FieldDef>): FieldDef {
+  return { kind, path, label, ...extra };
+}
+
+const layoutOptions: SelectOption[] = [
+  { value: 'full', label: 'Vol' },
+  { value: 'left', label: 'Links' },
+  { value: 'right', label: 'Rechts' },
+];
+
+const lockTypeOptions: SelectOption[] = [
+  { value: '', label: '— geen —' },
+  { value: 'sequential', label: 'Opeenvolgend' },
+  { value: 'unlocked', label: 'Ontgrendeld' },
+];
+
+const mediaCompletionOptions: SelectOption[] = [
+  { value: 'play', label: 'Bij afspelen' },
+  { value: 'ended', label: 'Na afloop' },
+  { value: 'percentPlayed', label: 'Percentage' },
+  { value: 'inview', label: 'In beeld' },
+];
+
+type PreviewTitleTarget = 'page' | 'article' | 'block' | 'component';
+
+const previewTitleTargets: ReadonlyArray<{
+  key: PreviewTitleTarget;
+  label: string;
+  selectorPrefix: string;
+}> = [
+  { key: 'page', label: 'Pagina titel', selectorPrefix: 'page' },
+  { key: 'article', label: 'Artikel titel', selectorPrefix: 'article' },
+  { key: 'block', label: 'Block titel', selectorPrefix: 'block' },
+  { key: 'component', label: 'Component titel', selectorPrefix: 'component' },
+];
+
+function getFieldDefs(collection: AdaptCollectionKey, record: JsonObject): PropTab[] {
+  if (collection === 'contentObjects') {
+    const progressFields: FieldDef[] = [];
+    if (record._pageLevelProgress && typeof record._pageLevelProgress === 'object') {
+      progressFields.push(
+        field('toggle', '_pageLevelProgress._isEnabled', 'Voortgang ingeschakeld'),
+        field('toggle', '_pageLevelProgress._showPageCompletion', 'Toon pagina-afronding'),
+        field('toggle', '_pageLevelProgress._isCompletionIndicatorEnabled', 'Toon voltooiingsindicator'),
+        field('toggle', '_pageLevelProgress._excludeAssessments', 'Sluit toetsen uit'),
+      );
+    }
+    return [
+      {
+        id: 'content', label: 'Inhoud', fields: [
+          field('text', 'title', 'Titel'),
+          field('text', 'displayTitle', 'Weergavetitel'),
+          field('text', 'subtitle', 'Ondertitel'),
+          field('richtext', 'body', 'Tekst (body)'),
+          field('richtext', 'pageBody', 'Paginatekst'),
+          field('text', 'instruction', 'Instructie'),
+          field('text', 'linkText', 'Linktekst'),
+          field('text', 'duration', 'Duur'),
+        ],
+      },
+      {
+        id: 'settings', label: 'Instellingen', fields: [
+          field('toggle', '_isOptional', 'Optioneel'),
+          field('toggle', '_isAvailable', 'Beschikbaar'),
+          field('toggle', '_isHidden', 'Verborgen'),
+          field('number', '_requireCompletionOf', 'Vereiste onderdelen', { min: -1 }),
+          field('select', '_lockType', 'Vergrendeling', { options: lockTypeOptions }),
+          field('text', '_classes', 'CSS klassen'),
+        ],
+      },
+      ...( progressFields.length > 0
+        ? [{ id: 'progress', label: 'Voortgang', fields: progressFields }]
+        : []
+      ),
+    ];
+  }
+
+  if (collection === 'articles') {
+    return [
+      {
+        id: 'content', label: 'Inhoud', fields: [
+          field('text', 'title', 'Titel'),
+          field('text', 'displayTitle', 'Weergavetitel'),
+          field('text', 'subtitle', 'Ondertitel'),
+          field('richtext', 'body', 'Tekst (body)'),
+        ],
+      },
+      {
+        id: 'settings', label: 'Instellingen', fields: [
+          field('text', '_classes', 'CSS klassen'),
+        ],
+      },
+    ];
+  }
+
+  if (collection === 'blocks') {
+    const animFields: FieldDef[] = [];
+    if (record._onScreen && typeof record._onScreen === 'object') {
+      animFields.push(
+        field('toggle', '_onScreen._isEnabled', 'Animatie ingeschakeld'),
+        field('number', '_onScreen._percentInviewVertical', '% in beeld', { min: 0 }),
+        field('text', '_onScreen._animationName', 'Animatienaam'),
+        field('text', '_onScreen._animationDelay', 'Vertraging'),
+        field('text', '_onScreen._animationRepetition', 'Herhaling'),
+        field('text', '_onScreen._animationSpeed', 'Snelheid'),
+      );
+    }
+    return [
+      {
+        id: 'content', label: 'Inhoud', fields: [
+          field('text', 'title', 'Titel'),
+          field('text', 'displayTitle', 'Weergavetitel'),
+          field('richtext', 'body', 'Tekst (body)'),
+        ],
+      },
+      {
+        id: 'settings', label: 'Instellingen', fields: [
+          field('select', '_layout', 'Lay-out', { options: layoutOptions }),
+          field('toggle', '_isOptional', 'Optioneel'),
+          field('toggle', '_isAvailable', 'Beschikbaar'),
+          field('text', '_classes', 'CSS klassen'),
+        ],
+      },
+      ...( animFields.length > 0
+        ? [{ id: 'animation', label: 'Animatie', fields: animFields }]
+        : []
+      ),
+    ];
+  }
+
+  if (collection === 'components') {
+    const componentType = typeof record._component === 'string' ? record._component : '';
+    const tabs: PropTab[] = [
+      {
+        id: 'content', label: 'Inhoud', fields: [
+          field('text', 'title', 'Titel'),
+          field('text', 'displayTitle', 'Weergavetitel'),
+          field('text', 'instruction', 'Instructie'),
+          field('richtext', 'body', 'Tekst (body)'),
+        ],
+      },
+      {
+        id: 'settings', label: 'Instellingen', fields: [
+          field('select', '_layout', 'Lay-out', { options: layoutOptions }),
+          field('toggle', '_isEnabled', 'Ingeschakeld'),
+          field('text', '_classes', 'CSS klassen'),
+        ],
+      },
+    ];
+    if (componentType === 'media' && record._media && typeof record._media === 'object') {
+      tabs.push({
+        id: 'media', label: 'Media', fields: [
+          field('url', '_media.mp4', 'MP4 video'),
+          field('url', '_media.mp3', 'MP3 audio'),
+          field('url', '_media.poster', 'Posterafbeelding'),
+          field('select', '_media._setCompletionOn', 'Voltooiing bij', { options: mediaCompletionOptions }),
+        ],
+      });
+    }
+    if (record._graphic && typeof record._graphic === 'object') {
+      tabs.push({
+        id: 'graphic', label: 'Afbeelding', fields: [
+          field('url', '_graphic.src', 'Afbeelding (src)'),
+          field('text', '_graphic.alt', 'Alt-tekst'),
+        ],
+      });
+    }
+    if (record._feedback && typeof record._feedback === 'object') {
+      tabs.push({
+        id: 'feedback', label: 'Feedback', fields: [
+          field('richtext', '_feedback.correct', 'Correct'),
+          field('richtext', '_feedback.incorrect', 'Onjuist'),
+          field('richtext', '_feedback.partlyCorrect', 'Gedeeltelijk correct'),
+        ],
+      });
+    }
+    if (record._transcript && typeof record._transcript === 'object') {
+      tabs.push({
+        id: 'transcript', label: 'Transcript', fields: [
+          field('toggle', '_transcript._inlineTranscript', 'Inline transcript'),
+          field('toggle', '_transcript._setCompletionOnView', 'Voltooiing bij bekijken'),
+          field('richtext', '_transcript.inlineTranscriptBody', 'Transcripttekst'),
+        ],
+      });
+    }
+    return tabs;
+  }
+
+  // course or unknown — minimal
+  return [
+    {
+      id: 'content', label: 'Inhoud', fields: [
+        field('text', 'title', 'Titel'),
+        field('text', 'displayTitle', 'Weergavetitel'),
+        field('richtext', 'body', 'Tekst (body)'),
+        field('text', 'description', 'Beschrijving'),
+      ],
+    },
+  ];
+}
 
 const editableFieldNameMatcher = /title|displaytitle|subtitle|pagebody|body|instruction|text|question|feedback|src|alt|label|caption|description|placeholder|ariaquestion|ariascalename|labelstart|labelend|scalestepprefix|scalestepsuffix|buttontext|correctness/i;
 const blockedLeafFieldMatcher = /^(_id|_type|_component|_parentid|_trackingid|_layout|_classes|_htmlclasses|_arialevel|_attempts|_questionweight|_recordinteraction|_scalestart|_scaleend|_scalestep|_correctanswer|_correctrange|_percentinviewvertical|_animationname|_animationdelay|_animationrepetition|_animationspeed)$/i;
@@ -270,7 +509,7 @@ function stripHtml(value: string): string {
   return element.textContent ?? '';
 }
 
-function replaceTextNodes(root: Node, oldText: string, newText: string): void {
+function replaceTextNodes(root: Node, oldText: string, newText: string): number {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const matches: Text[] = [];
 
@@ -284,6 +523,8 @@ function replaceTextNodes(root: Node, oldText: string, newText: string): void {
   matches.forEach((node) => {
     node.nodeValue = (node.nodeValue ?? '').split(oldText).join(newText);
   });
+
+  return matches.length;
 }
 
 function getLastPathKey(path: string): string {
@@ -325,6 +566,12 @@ function shouldApplyDraftFieldToPreview(fieldPath: string, value: string): boole
     return false;
   }
 
+  // Skip empty values — no point injecting blank content, and it avoids
+  // accidentally wiping a slot that Adapt already rendered with real content.
+  if (!value.trim()) {
+    return false;
+  }
+
   // Skip raw handlebars templates to avoid showing unresolved placeholders in the preview.
   if (/\{\{[^{}]+\}\}/.test(value)) {
     return false;
@@ -332,7 +579,7 @@ function shouldApplyDraftFieldToPreview(fieldPath: string, value: string): boole
 
   // Avoid settings/meta branches like _tutor/_buttons/etc. while still allowing common content containers.
   const steps = parsePath(normalizedPath).filter((step): step is string => typeof step === 'string');
-  const allowedUnderscoreBranches = new Set(['_items', '_graphic', '_feedback', '_buttons']);
+  const allowedUnderscoreBranches = new Set(['_items', '_graphic', '_feedback', '_buttons', '_transcript', '_media', '_audio', '_video']);
   const hasBlockedUnderscoreBranch = steps.some(
     (step) => step.startsWith('_') && !allowedUnderscoreBranches.has(step),
   );
@@ -379,11 +626,131 @@ function findPreviewRecordRoot(doc: Document, recordId: string): HTMLElement | n
   return null;
 }
 
+/**
+ * Determines the Adapt BEM prefix for a record root element.
+ * Returns e.g. 'article', 'block', 'component', 'page' or 'component' as fallback.
+ */
+function getAdaptPrefix(root: HTMLElement): string {
+  const classes = typeof root.className === 'string' ? root.className : '';
+  for (const prefix of ['article', 'block', 'component', 'page']) {
+    if (classes.split(/\s+/).includes(prefix)) {
+      return prefix;
+    }
+  }
+  // Try data-adapt-id prefix letter: a=article, b=block, c=component, co=contentObject
+  const adaptId = root.getAttribute('data-adapt-id') ?? '';
+  if (adaptId.startsWith('a-') || adaptId.startsWith('a-')) return 'article';
+  if (adaptId.startsWith('b-')) return 'block';
+  if (adaptId.startsWith('c-') && !adaptId.startsWith('co-')) return 'component';
+  return 'component';
+}
+
+/**
+ *  b Some Adapt themes render `<div class="article__title">text</div>` without the
+ * expected `.article__title-inner` wrapper that all the custom CSS targets.
+ * This function wraps bare text nodes / inline children into the inner div so the
+ * theme's CSS (background, color, padding) is applied correctly in the preview.
+ */
+function normalizeAdaptTitleInners(doc: Document): void {
+  const prefixes = ['article', 'block', 'component', 'page'];
+  const slots = ['title', 'subtitle', 'body'];
+  for (const prefix of prefixes) {
+    for (const slot of slots) {
+      const outerSel = `.${prefix}__${slot}`;
+      const innerSel = `.${prefix}__${slot}-inner`;
+      doc.querySelectorAll(outerSel).forEach((outer) => {
+        // Skip if inner wrapper already exists
+        if (outer.querySelector(innerSel)) return;
+        // Skip if the outer element is empty
+        const html = outer.innerHTML.trim();
+        if (!html) return;
+        // Wrap existing content in the inner element
+        const inner = doc.createElement('div');
+        inner.className = `${prefix}__${slot}-inner${slot === 'title' ? ' js-heading' : ''}`;
+        inner.innerHTML = outer.innerHTML;
+        outer.innerHTML = '';
+        outer.appendChild(inner);
+      });
+    }
+  }
+}
+
+/**
+ * Finds the inner content element (e.g. `.article__title-inner`) for a BEM field,
+ * or creates the full BEM structure and injects it if it does not yet exist in the DOM.
+ * Adapt uses `{{#if displayTitle}}` in its Handlebars templates, so the element is
+ * absent from the DOM when the field was originally empty.
+ */
+function findOrCreateAdaptFieldElement(
+  targetRoot: HTMLElement,
+  prefix: string,
+  slot: string, // 'title' | 'body' | 'instruction' | 'subtitle'
+): HTMLElement {
+  // Try the -inner element first (where Adapt puts the actual text)
+  const innerSel = `.${prefix}__${slot}-inner`;
+  const existing = targetRoot.querySelector(innerSel);
+  if (existing) {
+    return existing as HTMLElement;
+  }
+
+  // Not found — inject the full BEM structure.
+  // Adapt template pattern:
+  //   <div class="{prefix}__{slot}">
+  //     <div class="{prefix}__{slot}-inner[ js-heading]"></div>
+  //   </div>
+  const isHeading = slot === 'title';
+  const inner = targetRoot.ownerDocument.createElement('div');
+  inner.className = `${prefix}__${slot}-inner${isHeading ? ' js-heading' : ''}`;
+
+  const outer = targetRoot.ownerDocument.createElement('div');
+  outer.className = `${prefix}__${slot}`;
+  outer.appendChild(inner);
+
+  // Insert into {prefix}__header-inner for title/subtitle, or {prefix}__inner for body/instruction
+  const isHeaderSlot = slot === 'title' || slot === 'subtitle';
+
+  if (isHeaderSlot) {
+    let headerInner = targetRoot.querySelector(`.${prefix}__header-inner`) as HTMLElement | null;
+    if (!headerInner) {
+      headerInner = targetRoot.ownerDocument.createElement('div');
+      headerInner.className = `${prefix}__header-inner`;
+
+      let header = targetRoot.querySelector(`.${prefix}__header`) as HTMLElement | null;
+      if (!header) {
+        header = targetRoot.ownerDocument.createElement('div');
+        header.className = `${prefix}__header`;
+
+        // Insert before {prefix}__inner (the blocks/children container)
+        const innerWrap = targetRoot.querySelector(`.${prefix}__inner`) ?? targetRoot.firstElementChild;
+        if (innerWrap) {
+          targetRoot.insertBefore(header, innerWrap);
+        } else {
+          targetRoot.appendChild(header);
+        }
+      }
+      header.appendChild(headerInner);
+    }
+    // title goes first, subtitle after title
+    if (slot === 'subtitle') {
+      headerInner.appendChild(outer);
+    } else {
+      headerInner.insertBefore(outer, headerInner.firstChild);
+    }
+  } else {
+    // body / instruction: append to {prefix}__header-inner if it exists, else to targetRoot
+    const headerInner = targetRoot.querySelector(`.${prefix}__header-inner`);
+    if (headerInner) {
+      headerInner.appendChild(outer);
+    } else {
+      targetRoot.appendChild(outer);
+    }
+  }
+
+  return inner;
+}
+
 function applyPreviewFieldUpdate(targetRoot: HTMLElement, fieldPath: string, newValue: string): boolean {
-  const key = getLastPathKey(fieldPath);
-  const bodySelectors = '.component__body, .block__body, .article__body, .page__body, [class*="__body"]';
-  const titleSelectors = '.component__title, .block__title, .article__title, .page__title, h1, h2, h3, h4';
-  const instructionSelectors = '.component__instruction, [class*="instruction"]';
+  const key = getLastPathKey(fieldPath).toLowerCase();
 
   if (key === 'src') {
     const media = targetRoot.querySelector('img, source, video, audio');
@@ -401,26 +768,79 @@ function applyPreviewFieldUpdate(targetRoot: HTMLElement, fieldPath: string, new
     }
   }
 
-  const selectors =
-    /title|displaytitle|label|caption/.test(key)
-      ? titleSelectors
+  // Map key to Adapt BEM slot name
+  const slot =
+    key === 'displaytitle' || /^title$|label|caption/.test(key)
+      ? 'title'
+      : key === 'subtitle'
+      ? 'subtitle'
       : /instruction/.test(key)
-      ? instructionSelectors
+      ? 'instruction'
       : /body|text|question|feedback/.test(key)
-      ? bodySelectors
-      : '';
+      ? 'body'
+      : null;
 
-  if (!selectors) {
+  if (!slot) {
     return false;
   }
 
-  const target = getHtmlElementFromUnknown(targetRoot.querySelector(selectors));
-  if (!target) {
-    return false;
+  const prefix = getAdaptPrefix(targetRoot);
+
+  // Try broad selectors first (covers existing elements and non-standard themes)
+  const broadSelectors: Record<string, string> = {
+    title: [
+      `.${prefix}__title-inner`, `.${prefix}__title`,
+    ].join(', '),
+    subtitle: [
+      `.${prefix}__subtitle-inner`, `.${prefix}__subtitle`,
+      '[class*="__subtitle"]',
+    ].join(', '),
+    instruction: [
+      `.${prefix}__instruction-inner`, `.${prefix}__instruction`,
+      '[class*="__instruction"]',
+    ].join(', '),
+    body: [
+      `.${prefix}__body-inner`, `.${prefix}__body`,
+      '[class*="__body"]',
+    ].join(', '),
+  };
+
+  const found = getHtmlElementFromUnknown(targetRoot.querySelector(broadSelectors[slot]));
+
+  // Title visibility must mirror Adapt's template rules exactly.
+  // Only create a missing title slot when displayTitle is explicitly set.
+  if (slot === 'title' && !found) {
+    const canCreateTitleFromDisplayTitle = key === 'displaytitle' && !!newValue.trim();
+    if (!canCreateTitleFromDisplayTitle) {
+      return false;
+    }
   }
+
+  // For non-title fields, use the found element or inject one when Adapt omitted it.
+  const target = found ?? findOrCreateAdaptFieldElement(targetRoot, prefix, slot);
 
   target.innerHTML = newValue;
   return true;
+}
+
+function shouldReloadPreviewForField(fieldPath: string): boolean {
+  const key = getLastPathKey(fieldPath).toLowerCase();
+  return key === 'title' || key === 'displaytitle';
+}
+
+function hasLinkedDisplayTitle(
+  record: JsonObject | null | undefined,
+  nodeId: string,
+  unlinkedDisplayTitleIds: Set<string>,
+): boolean {
+  if (!record || !nodeId || unlinkedDisplayTitleIds.has(nodeId)) {
+    return false;
+  }
+
+  const displayTitle = getHtmlText(getPathValue(record, 'displayTitle')).trim();
+  const title = getHtmlText(getPathValue(record, 'title')).trim();
+
+  return !!displayTitle && displayTitle === title;
 }
 
 function pickPreferredFieldFromTarget(fieldPaths: string[], target: HTMLElement): string {
@@ -441,8 +861,11 @@ function pickPreferredFieldFromTarget(fieldPaths: string[], target: HTMLElement)
   const findBy = (matcher: RegExp): string | undefined =>
     fieldPaths.find((path) => matcher.test(path.toLowerCase()));
 
+  const findTitleField = (): string =>
+    findBy(/^displaytitle$/) ?? findBy(/^title$/) ?? fieldPaths[0];
+
   if (isTitle) {
-    return findBy(/displaytitle|title/) ?? fieldPaths[0];
+    return findTitleField();
   }
 
   if (isInstruction) {
@@ -478,7 +901,8 @@ function pickFieldByTargetText(
     return null;
   }
 
-  let bestMatch: { path: string; score: number } | null = null;
+  let bestMatchPath: string | null = null;
+  let bestMatchScore = 0;
 
   fieldPaths.forEach((path) => {
     const fieldText = normalizeForMatch(stripHtml(getHtmlText(getPathValue(record, path))));
@@ -497,13 +921,17 @@ function pickFieldByTargetText(
 
     if (score > 0) {
       score += Math.min(fieldText.length, targetText.length) / 1000;
-      if (!bestMatch || score > bestMatch.score) {
-        bestMatch = { path, score };
+      if (getLastPathKey(path).toLowerCase() === 'displaytitle') {
+        score += 0.01;
+      }
+      if (!bestMatchPath || score > bestMatchScore) {
+        bestMatchPath = path;
+        bestMatchScore = score;
       }
     }
   });
 
-  return bestMatch?.path ?? null;
+  return bestMatchPath;
 }
 
 function inferCollectionFromTarget(target: HTMLElement): AdaptCollectionKey | null {
@@ -653,12 +1081,8 @@ function clampSplitRatio(nextValue: number): number {
 }
 
 function readWorkspaceModePreference(): WorkspaceMode {
-  if (typeof window === 'undefined') {
-    return 'split';
-  }
-
-  const stored = window.localStorage.getItem(workspaceModeStorageKey);
-  return stored === 'inline' ? 'inline' : 'split';
+  // Always default to split: dock stays to the right of the preview.
+  return 'split';
 }
 
 function readSplitRatioPreference(): number {
@@ -892,16 +1316,17 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
   const pkgRef = useRef<AdaptPackageData | null>(null);
   const packageNameRef = useRef<string | null>(null);
   const draftDirtyRef = useRef<boolean>(false);
+  const previewReloadTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [pkg, setPkg] = useState<AdaptPackageData | null>(null);
   const [selectedNodeId, setSelectedNodeId] = useState<string>('');
   const [selectedFieldPath, setSelectedFieldPath] = useState<string>('');
   const [tinyValue, setTinyValue] = useState<string>('');
   const [exportName, setExportName] = useState<string>('officiele-export.zip');
-  const [statusMessage, setStatusMessage] = useState<string>(
+  const [, setStatusMessage] = useState<string>(
     'Kies in de viewer een e-learning en start daarna bewerken.',
   );
-  const [errorMessage, setErrorMessage] = useState<string>('');
+  const [, setErrorMessage] = useState<string>('');
   const [busy, setBusy] = useState<boolean>(false);
   const [officialExportReady, setOfficialExportReady] = useState<boolean>(false);
   const [livePreviewToken, setLivePreviewToken] = useState<number>(Date.now());
@@ -912,6 +1337,7 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
   const [treeFilterInput, setTreeFilterInput] = useState<string>('');
   const [expandedArticleIds, setExpandedArticleIds] = useState<Record<string, boolean>>({});
   const [expandedBlockIds, setExpandedBlockIds] = useState<Record<string, boolean>>({});
+  const [expandedPageId, setExpandedPageId] = useState<string>('');
   const [showDebugOverlay, setShowDebugOverlay] = useState<boolean>(false);
   const [isPreviewNavigating, setIsPreviewNavigating] = useState<boolean>(false);
   const [hasPendingPersist, setHasPendingPersist] = useState<boolean>(false);
@@ -924,6 +1350,19 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
   const [lastSelectionAt, setLastSelectionAt] = useState<number | null>(null);
   const [previewBridgeActive, setPreviewBridgeActive] = useState<boolean>(false);
   const [lastPreviewEventTag, setLastPreviewEventTag] = useState<string>('-');
+  const [activePropsTab, setActivePropsTab] = useState<string>('content');
+  const [showPreviewSettings, setShowPreviewSettings] = useState<boolean>(false);
+  const [previewTitleSizesPx, setPreviewTitleSizesPx] = useState<Record<PreviewTitleTarget, string>>({
+    page: '',
+    article: '',
+    block: '',
+    component: '',
+  });
+  const previewSettingsRef = useRef<HTMLDivElement | null>(null);
+  const [showExportPopover, setShowExportPopover] = useState<boolean>(false);
+  const exportPopoverRef = useRef<HTMLDivElement | null>(null);
+  // nodeIds where displayTitle has been explicitly unlinked from title
+  const [unlinkedDisplayTitleIds, setUnlinkedDisplayTitleIds] = useState<Set<string>>(new Set());
 
   const nodes = useMemo(() => buildNodes(pkg), [pkg]);
 
@@ -1016,11 +1455,6 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
     });
     return map;
   }, [componentNodes]);
-
-  const activePageNode = useMemo(
-    () => pageNodes.find((node) => node.recordId === activePageId) ?? null,
-    [activePageId, pageNodes],
-  );
 
   const activePageArticles = useMemo(
     () => (activePageId ? articlesByPageId.get(activePageId) ?? [] : []),
@@ -1141,6 +1575,51 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
     [selectedRecord],
   );
 
+  // Ancestor chain for breadcrumb and node-context header: from page down to selected node
+  const selectedNodeAncestors = useMemo<EditorNode[]>(() => {
+    if (!selectedNode) {
+      return [];
+    }
+
+    const chain: EditorNode[] = [];
+
+    if (selectedNode.collection === 'contentObjects') {
+      chain.push(selectedNode);
+    } else if (selectedNode.collection === 'articles') {
+      const page = selectedNode.parentId
+        ? pageNodes.find((n) => n.recordId === selectedNode.parentId) ?? null
+        : null;
+      if (page) chain.push(page);
+      chain.push(selectedNode);
+    } else if (selectedNode.collection === 'blocks') {
+      const article = selectedNode.parentId ? articleByRecordId.get(selectedNode.parentId) ?? null : null;
+      const page = article?.parentId ? pageNodes.find((n) => n.recordId === article.parentId) ?? null : null;
+      if (page) chain.push(page);
+      if (article) chain.push(article);
+      chain.push(selectedNode);
+    } else if (selectedNode.collection === 'components') {
+      const block = selectedNode.parentId ? blockByRecordId.get(selectedNode.parentId) ?? null : null;
+      const article = block?.parentId ? articleByRecordId.get(block.parentId) ?? null : null;
+      const page = article?.parentId ? pageNodes.find((n) => n.recordId === article.parentId) ?? null : null;
+      if (page) chain.push(page);
+      if (article) chain.push(article);
+      if (block) chain.push(block);
+      chain.push(selectedNode);
+    }
+
+    return chain;
+  }, [articleByRecordId, blockByRecordId, pageNodes, selectedNode]);
+
+  const propsTabs = useMemo<PropTab[]>(
+    () => (selectedNode && selectedRecord ? getFieldDefs(selectedNode.collection, selectedRecord) : []),
+    [selectedNode, selectedRecord],
+  );
+
+  const activeTab = useMemo(
+    () => propsTabs.find((t) => t.id === activePropsTab) ?? propsTabs[0] ?? null,
+    [activePropsTab, propsTabs],
+  );
+
   const livePreviewSrc = useMemo(() => {
     if (!selectedPackage?.indexPath) {
       return '';
@@ -1163,6 +1642,42 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
       '--dock-col': `${dockRatio}fr`,
     } as CSSProperties;
   }, [splitRatio, workspaceMode]);
+
+  useEffect(() => {
+    if (!showPreviewSettings) {
+      return;
+    }
+
+    function handleOutsideClick(event: MouseEvent): void {
+      const target = event.target as Node | null;
+      if (previewSettingsRef.current && !previewSettingsRef.current.contains(target)) {
+        setShowPreviewSettings(false);
+      }
+    }
+
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+    };
+  }, [showPreviewSettings]);
+
+  useEffect(() => {
+    if (!showExportPopover) {
+      return;
+    }
+
+    function handleExportOutsideClick(event: MouseEvent): void {
+      const target = event.target as Node | null;
+      if (exportPopoverRef.current && !exportPopoverRef.current.contains(target)) {
+        setShowExportPopover(false);
+      }
+    }
+
+    document.addEventListener('mousedown', handleExportOutsideClick);
+    return () => {
+      document.removeEventListener('mousedown', handleExportOutsideClick);
+    };
+  }, [showExportPopover]);
 
   useEffect(() => {
     window.localStorage.setItem(workspaceModeStorageKey, workspaceMode);
@@ -1218,6 +1733,7 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
     if (!activePageId || !activeExists) {
       const firstPage = pageNodes[0]?.recordId ?? '';
       setActivePageId(firstPage);
+      setExpandedPageId(firstPage);
     }
   }, [activePageId, pageNodes]);
 
@@ -1252,7 +1768,7 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
     if (selectedNode.collection === 'articles') {
       setExpandedArticleIds((current) => ({
         ...current,
-        [selectedNode.recordId]: true,
+        [selectedNode.recordId as string]: true,
       }));
       return;
     }
@@ -1328,6 +1844,7 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
         draftDirtyRef.current = false;
         setHasPendingPersist(false);
         setActivePageId('');
+        setExpandedPageId('');
         setTreeFilterInput('');
         setExpandedArticleIds({});
         setExpandedBlockIds({});
@@ -1356,6 +1873,7 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
         setHasPendingPersist(false);
         setSelectedNodeId('');
         setActivePageId('');
+        setExpandedPageId('');
         setTreeFilterInput('');
         setExpandedArticleIds({});
         setExpandedBlockIds({});
@@ -1395,35 +1913,42 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
     newValue: string,
     fieldPath: string,
     recordId: string | null,
-  ): void {
+  ): boolean {
     const frame = previewFrameRef.current;
     const doc = frame?.contentDocument;
 
     if (!doc || !doc.body) {
-      return;
+      return false;
     }
 
     if (recordId) {
       const recordRoot = findPreviewRecordRoot(doc, recordId);
       if (recordRoot && applyPreviewFieldUpdate(recordRoot, fieldPath, newValue)) {
-        return;
+        return true;
       }
     }
 
-    const oldHtml = oldValue.trim();
-    if (oldHtml && doc.body.innerHTML.includes(oldHtml)) {
-      doc.body.innerHTML = doc.body.innerHTML.split(oldHtml).join(newValue);
-      return;
-    }
-
+    // Text-node fallback: walk text nodes and replace exact matches.
+    // (Intentionally avoid innerHTML replace — it destroys iframe event listeners.)
     const oldText = stripHtml(oldValue).trim();
     const newText = stripHtml(newValue);
 
     if (!oldText) {
-      return;
+      return false;
     }
 
-    replaceTextNodes(doc.body, oldText, newText);
+    return replaceTextNodes(doc.body, oldText, newText) > 0;
+  }
+
+  function schedulePreviewReload(delayMs = 900): void {
+    if (previewReloadTimerRef.current !== null) {
+      clearTimeout(previewReloadTimerRef.current);
+    }
+    previewReloadTimerRef.current = setTimeout(() => {
+      previewReloadTimerRef.current = null;
+      setIsPreviewNavigating(true);
+      setLivePreviewToken(Date.now());
+    }, delayMs);
   }
 
   function updateRecordByNode(node: EditorNode, updater: (record: JsonObject) => void): void {
@@ -1465,7 +1990,15 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
     });
 
     if (livePreviewSrc) {
-      syncLivePreview(oldValue, value, path, selectedNode?.recordId ?? null);
+      if (shouldReloadPreviewForField(path)) {
+        schedulePreviewReload(0);
+        return;
+      }
+
+      const didUpdate = syncLivePreview(oldValue, value, path, selectedNode?.recordId ?? null);
+      if (!didUpdate) {
+        schedulePreviewReload();
+      }
     }
   }
 
@@ -1477,6 +2010,52 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
     }
 
     handleFieldChange(selectedFieldPath, nextValue);
+  }
+
+  /**
+   * Handles non-string field changes (boolean, number, or plain text without TinyMCE).
+   * Writes directly into pkg via writeFieldAtPath and persists the draft.
+   */
+  function handlePropFieldChange(path: string, value: string | boolean | number): void {
+    if (!selectedNode || !pkg || !selectedRecord) {
+      return;
+    }
+
+    const oldValue = typeof value === 'string'
+      ? getHtmlText(getPathValue(selectedRecord, path))
+      : '';
+
+    // When title changes and displayTitle is still linked, mirror the value.
+    const isLinkedTitle =
+      path === 'title' &&
+      typeof value === 'string' &&
+      hasLinkedDisplayTitle(selectedRecord, selectedNode.id, unlinkedDisplayTitleIds);
+
+    updateSelectedRecord((record) => {
+      writeFieldAtPath(record, path, value);
+      if (isLinkedTitle) {
+        writeFieldAtPath(record, 'displayTitle', value);
+      }
+    });
+
+    if (typeof value === 'string' && livePreviewSrc) {
+      if (shouldReloadPreviewForField(path) || isLinkedTitle) {
+        schedulePreviewReload(0);
+        return;
+      }
+
+      const didUpdate = syncLivePreview(oldValue, value, path, selectedNode.recordId ?? null);
+      if (!didUpdate) {
+        schedulePreviewReload();
+      }
+      // Also sync displayTitle when linked
+      if (isLinkedTitle) {
+        const didUpdateDisplay = syncLivePreview(oldValue, value, 'displayTitle', selectedNode.recordId ?? null);
+        if (!didUpdateDisplay) {
+          schedulePreviewReload();
+        }
+      }
+    }
   }
 
   function resolveNodeForAdaptId(adaptId: string, target: HTMLElement): EditorNode | null {
@@ -1590,7 +2169,11 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
       setPathValue(nextRecord, preferredField, nextValue);
     });
 
-    syncLivePreview(oldValue, nextValue, preferredField, node.recordId);
+    if (shouldReloadPreviewForField(preferredField)) {
+      schedulePreviewReload(0);
+    } else {
+      syncLivePreview(oldValue, nextValue, preferredField, node.recordId);
+    }
 
     setSelectedNodeId(node.id);
     setSelectedFieldPath(preferredField);
@@ -1651,8 +2234,19 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
         return;
       }
 
+      // displayTitle is only rendered when explicitly set — no fallback to title.
+      // This mirrors the rule: show a title in preview only when displayTitle has a value.
+      const displayTitleRaw = getHtmlText(getPathValue(record, 'displayTitle'));
+
       const editablePaths = collectEditableStringFields(record);
       editablePaths.forEach((path) => {
+        const key = getLastPathKey(path).toLowerCase();
+
+        // title and displayTitle are handled separately below; skip them here.
+        if (key === 'title' || key === 'displaytitle') {
+          return;
+        }
+
         const value = getHtmlText(getPathValue(record, path));
         if (!shouldApplyDraftFieldToPreview(path, value)) {
           return;
@@ -1660,6 +2254,12 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
 
         applyPreviewFieldUpdate(recordRoot, path, value);
       });
+
+      // Inject displayTitle only when it is explicitly filled.
+      // An empty displayTitle means: do not show any title in the preview.
+      if (displayTitleRaw.trim()) {
+        applyPreviewFieldUpdate(recordRoot, 'displayTitle', displayTitleRaw);
+      }
     });
   }
 
@@ -1747,6 +2347,7 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
     const didNavigate = targetPageId ? navigatePreviewToPage(targetPageId) : false;
     if (targetPageId) {
       setActivePageId(targetPageId);
+      setExpandedPageId(targetPageId);
     }
 
     if (node.recordId) {
@@ -1754,6 +2355,19 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
       window.setTimeout(() => {
         scrollPreviewToRecordId(node.recordId as string);
       }, delay);
+    }
+  }
+
+  function handlePageToggle(pageNode: EditorNode): void {
+    const pageId = pageNode.recordId;
+    if (!pageId) {
+      return;
+    }
+
+    if (expandedPageId === pageId) {
+      setExpandedPageId('');
+    } else {
+      handleTreeNodeSelect(pageNode);
     }
   }
 
@@ -1852,6 +2466,7 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
       }
 
       applyDraftValuesToPreview(doc);
+      normalizeAdaptTitleInners(doc);
 
       if (!previewSelectEnabled) {
         clearBindings();
@@ -1868,17 +2483,45 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
       setPreviewBridgeActive(true);
 
       const styleId = 'editor-preview-bridge-style';
-      if (!doc.getElementById(styleId)) {
-        const style = doc.createElement('style');
+      let style = doc.getElementById(styleId) as HTMLStyleElement | null;
+      if (!style) {
+        style = doc.createElement('style');
         style.id = styleId;
-        style.textContent = `
-          [data-adapt-id] { cursor: pointer; }
-          [data-adapt-id]:hover { outline: 2px solid rgba(6, 123, 194, 0.35); outline-offset: 2px; }
-          .editor-inline-editing { outline: 2px solid rgba(6, 123, 194, 0.75) !important; }
-          .editor-scroll-focus { outline: 3px solid rgba(6, 123, 194, 0.85) !important; outline-offset: 3px; }
-        `;
         doc.head.appendChild(style);
       }
+
+      const titleSizeCss = previewTitleTargets
+        .map(({ key, selectorPrefix }) => {
+          const parsedSize = Number(previewTitleSizesPx[key]);
+          const hasCustomSize = Number.isFinite(parsedSize) && parsedSize >= 12;
+          if (!hasCustomSize) {
+            return '';
+          }
+
+          const clampedSize = Math.round(Math.min(96, Math.max(12, parsedSize)));
+          return `
+            .${selectorPrefix}__title,
+            .${selectorPrefix}__title-inner {
+              font-size: ${clampedSize}px !important;
+              line-height: 1.2 !important;
+            }
+          `;
+        })
+        .join('\n');
+
+      const selectionCss = previewSelectEnabled
+        ? `
+          [data-adapt-id] { cursor: pointer; }
+          [data-adapt-id]:hover { outline: 2px solid rgba(6, 123, 194, 0.35); outline-offset: 2px; }
+        `
+        : '';
+
+      style.textContent = `
+        ${selectionCss}
+        .editor-inline-editing { outline: 2px solid rgba(6, 123, 194, 0.75) !important; }
+        .editor-scroll-focus { outline: 3px solid rgba(6, 123, 194, 0.85) !important; outline-offset: 3px; }
+        ${titleSizeCss}
+      `;
 
       const handlePreviewPointerSelection = (
         target: HTMLElement,
@@ -1995,10 +2638,29 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
       doc.addEventListener('click', clickHandler, true);
       doc.addEventListener('dblclick', doubleClickHandler, true);
 
+      // Watch for Adapt content that renders after the load event (hash-navigation, async templates).
+      // Both applyDraftValuesToPreview (injects title/body values into new DOM nodes) and
+      // normalizeAdaptTitleInners (wraps bare text in .article__title-inner) must run after Adapt renders.
+      let normDebounceTimer: ReturnType<typeof setTimeout> | null = null;
+      const mutObserver = new MutationObserver(() => {
+        if (normDebounceTimer !== null) clearTimeout(normDebounceTimer);
+        normDebounceTimer = setTimeout(() => {
+          normDebounceTimer = null;
+          applyDraftValuesToPreview(doc);
+          normalizeAdaptTitleInners(doc);
+        }, 80);
+      });
+      mutObserver.observe(doc.body, { childList: true, subtree: true });
+
       previewCleanupRef.current = () => {
         doc.removeEventListener('pointerdown', pointerDownHandler, true);
         doc.removeEventListener('click', clickHandler, true);
         doc.removeEventListener('dblclick', doubleClickHandler, true);
+        mutObserver.disconnect();
+        if (normDebounceTimer !== null) {
+          clearTimeout(normDebounceTimer);
+          normDebounceTimer = null;
+        }
       };
     }
 
@@ -2024,7 +2686,10 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
       }
       clearBindings();
     };
-  }, [knownRecordIds, livePreviewSrc, nodeByRecordId, pkg, previewSelectEnabled]);
+    // applyDraftValuesToPreview, handlePreviewInlineCommit, handlePreviewSelection are stable
+    // per-render closures — adding them would cause an infinite rebind loop.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [knownRecordIds, livePreviewSrc, nodeByRecordId, pkg, previewSelectEnabled, previewTitleSizesPx]);
 
   async function handleOfficialExport(): Promise<void> {
     if (!pkg || !officialExportReady) {
@@ -2053,273 +2718,364 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
 
   return (
     <>
-      <header className="panel mode-header">
-        <div>
-          <p className="eyebrow">Editor</p>
-          <h2>Tijdelijke clone-sessie</h2>
-        </div>
-        <div className="status-stack">
-          <p className="status-line">{statusMessage}</p>
-          {errorMessage ? <p className="error-line">{errorMessage}</p> : null}
-        </div>
-      </header>
-
       <main className="editor-layout">
         <aside className="panel panel-nav editor-sidebar">
-          <section className="panel-section">
-            <h3>Bron uit viewer</h3>
-            <p className="muted">
-              {selectedPackage ? selectedPackage.name : 'Nog geen e-learning gekozen in viewer.'}
-            </p>
-            <p className="muted">Editor gebruikt automatisch een tijdelijke clone in geheugen.</p>
-          </section>
+          <div className="sidebar-header">
+            <button type="button" className="ghost-button sidebar-back-btn" onClick={handleBackToViewer}>
+              ← Terug
+            </button>
+            <span className="sidebar-header-pkg" title={selectedPackage?.name ?? ''}>
+              {selectedPackage ? selectedPackage.name : 'Geen pakket'}
+            </span>
+          </div>
 
-          <section className="panel-section">
-            <h3>Pagina's</h3>
-            <div className="page-switcher">
-              {pageNodes.map((pageNode) => (
-                <button
-                  key={pageNode.id}
-                  type="button"
-                  className={`node-item ${activePageId === pageNode.recordId ? 'active' : ''}`}
-                  onClick={() => {
-                    if (pageNode.recordId) {
-                      setActivePageId(pageNode.recordId);
-                    }
-                    handleTreeNodeSelect(pageNode);
-                  }}
-                >
-                  {pageNode.label}
-                </button>
-              ))}
-              {pageNodes.length === 0 ? <p className="muted">Nog geen pagina's gevonden in deze clone.</p> : null}
-            </div>
-          </section>
-
-          <section className="panel-section">
-            <h3>Onderdelen van pagina</h3>
-            <p className="muted">
-              {activePageNode
-                ? `Actieve pagina: ${activePageNode.label}`
-                : 'Selecteer eerst een pagina om onderdelen te tonen.'}
-            </p>
+          <div className="sidebar-body">
+          <section className="panel-section tree-section">
             <label className="tree-filter-field" htmlFor="treeFilterInput">
-              <span className="tree-filter-label">Zoek in deze pagina</span>
+              <span className="tree-filter-label">Zoek in structuur</span>
               <input
                 id="treeFilterInput"
                 value={treeFilterInput}
                 onChange={(event) => setTreeFilterInput(event.target.value)}
                 placeholder="Zoek op titel of id"
-                disabled={!activePageNode}
+                disabled={!pkg}
               />
             </label>
-            <div className="node-list tree-list">
-              {filteredArticleBranches.map((articleBranch) => {
-                const articleNode = articleBranch.articleNode;
-                const articleId = articleNode.recordId;
-                if (!articleId) {
+            <div className="tree-root" role="tree" aria-label="Cursusstructuur">
+              {pageNodes.map((pageNode) => {
+                const pageId = pageNode.recordId;
+                if (!pageId) {
                   return null;
                 }
 
-                const articleOpen = treeFilterQuery ? true : (expandedArticleIds[articleId] ?? true);
-                const articleBlocks = articleBranch.blocks;
+                const pageOpen = expandedPageId === pageId;
 
                 return (
-                  <div key={articleNode.id} className="tree-node">
-                    <div className="tree-row">
-                      <button
-                        type="button"
-                        className="tree-toggle"
-                        onClick={() =>
-                          setExpandedArticleIds((current) => ({
-                            ...current,
-                            [articleId]: !(current[articleId] ?? true),
-                          }))
-                        }
-                        aria-label={articleOpen ? 'Artikel inklappen' : 'Artikel uitklappen'}
-                      >
-                        {articleOpen ? '▾' : '▸'}
-                      </button>
-                      <button
-                        type="button"
-                        className={`node-item ${selectedNode?.id === articleNode.id ? 'active' : ''}`}
-                        onClick={() => handleTreeNodeSelect(articleNode)}
-                      >
-                        {articleNode.label}
-                      </button>
-                    </div>
+                  <div
+                    key={pageNode.id}
+                    className="tree-node"
+                    role="treeitem"
+                    aria-expanded={pageOpen}
+                    aria-selected={selectedNode?.id === pageNode.id}
+                  >
+                    <button
+                      type="button"
+                      className={`tree-row tree-row-page ${selectedNode?.id === pageNode.id ? 'tree-row-selected' : ''}`}
+                      onClick={() => handlePageToggle(pageNode)}
+                    >
+                      <span
+                        className={`tree-chevron ${pageOpen ? 'tree-chevron-open' : ''}`}
+                        aria-hidden="true"
+                      />
+                      <span className="tree-type-chip tree-type-page">P</span>
+                      <span className="tree-node-label">{pageNode.label}</span>
+                    </button>
 
-                    {articleOpen ? (
-                      <div className="tree-children">
-                        {articleBlocks.map((blockBranch) => {
-                          const blockNode = blockBranch.blockNode;
-                          const blockId = blockNode.recordId;
-                          if (!blockId) {
+                    {pageOpen ? (
+                      <div className="tree-children" role="group">
+                        {filteredArticleBranches.length === 0 && !treeFilterQuery ? (
+                          <p className="muted">Geen artikelen in deze pagina.</p>
+                        ) : null}
+                        {filteredArticleBranches.length === 0 && treeFilterQuery ? (
+                          <p className="muted">Geen resultaten voor deze zoekterm.</p>
+                        ) : null}
+                        {filteredArticleBranches.map((articleBranch) => {
+                          const articleNode = articleBranch.articleNode;
+                          const articleId = articleNode.recordId;
+                          if (!articleId) {
                             return null;
                           }
 
-                          const blockOpen = treeFilterQuery ? true : (expandedBlockIds[blockId] ?? false);
-                          const blockComponents = blockBranch.components;
+                          const articleOpen = treeFilterQuery
+                            ? true
+                            : (expandedArticleIds[articleId] ?? true);
 
                           return (
-                            <div key={blockNode.id} className="tree-node">
-                              <div className="tree-row">
-                                <button
-                                  type="button"
-                                  className="tree-toggle"
-                                  onClick={() =>
-                                    setExpandedBlockIds((current) => ({
-                                      ...current,
-                                      [blockId]: !(current[blockId] ?? false),
-                                    }))
-                                  }
-                                  aria-label={blockOpen ? 'Block inklappen' : 'Block uitklappen'}
-                                >
-                                  {blockOpen ? '▾' : '▸'}
-                                </button>
-                                <button
-                                  type="button"
-                                  className={`node-item ${selectedNode?.id === blockNode.id ? 'active' : ''}`}
-                                  onClick={() => handleTreeNodeSelect(blockNode)}
-                                >
-                                  {blockNode.label}
-                                </button>
-                              </div>
+                            <div
+                              key={articleNode.id}
+                              className="tree-node"
+                              role="treeitem"
+                              aria-expanded={articleOpen}
+                              aria-selected={selectedNode?.id === articleNode.id}
+                            >
+                              <button
+                                type="button"
+                                className={`tree-row tree-row-article ${selectedNode?.id === articleNode.id ? 'tree-row-selected' : ''}`}
+                                onClick={() => {
+                                  setExpandedArticleIds((current) => ({
+                                    ...current,
+                                    [articleId]: !(current[articleId] ?? true),
+                                  }));
+                                  handleTreeNodeSelect(articleNode);
+                                }}
+                              >
+                                <span
+                                  className={`tree-chevron ${articleOpen ? 'tree-chevron-open' : ''}`}
+                                  aria-hidden="true"
+                                />
+                                <span className="tree-type-chip tree-type-article">A</span>
+                                <span className="tree-node-label">{articleNode.label}</span>
+                              </button>
 
-                              {blockOpen ? (
-                                <div className="tree-children">
-                                  {blockComponents.map((componentNode) => (
-                                    <div key={componentNode.id} className="tree-row tree-leaf-row">
-                                      <span className="tree-spacer" aria-hidden="true" />
-                                      <button
-                                        type="button"
-                                        className={`node-item ${selectedNode?.id === componentNode.id ? 'active' : ''}`}
-                                        onClick={() => handleTreeNodeSelect(componentNode)}
+                              {articleOpen ? (
+                                <div className="tree-children" role="group">
+                                  {articleBranch.blocks.length === 0 ? (
+                                    <p className="muted">Geen blocks in dit artikel.</p>
+                                  ) : null}
+                                  {articleBranch.blocks.map((blockBranch) => {
+                                    const blockNode = blockBranch.blockNode;
+                                    const blockId = blockNode.recordId;
+                                    if (!blockId) {
+                                      return null;
+                                    }
+
+                                    const blockOpen = treeFilterQuery
+                                      ? true
+                                      : (expandedBlockIds[blockId] ?? false);
+
+                                    return (
+                                      <div
+                                        key={blockNode.id}
+                                        className="tree-node"
+                                        role="treeitem"
+                                        aria-expanded={blockOpen}
+                                        aria-selected={selectedNode?.id === blockNode.id}
                                       >
-                                        {componentNode.label}
-                                      </button>
-                                    </div>
-                                  ))}
+                                        <button
+                                          type="button"
+                                          className={`tree-row tree-row-block ${selectedNode?.id === blockNode.id ? 'tree-row-selected' : ''}`}
+                                          onClick={() => {
+                                            setExpandedBlockIds((current) => ({
+                                              ...current,
+                                              [blockId]: !(current[blockId] ?? false),
+                                            }));
+                                            handleTreeNodeSelect(blockNode);
+                                          }}
+                                        >
+                                          <span
+                                            className={`tree-chevron ${blockOpen ? 'tree-chevron-open' : ''}`}
+                                            aria-hidden="true"
+                                          />
+                                          <span className="tree-type-chip tree-type-block">B</span>
+                                          <span className="tree-node-label">{blockNode.label}</span>
+                                        </button>
+
+                                        {blockOpen ? (
+                                          <div className="tree-children" role="group">
+                                            {blockBranch.components.length === 0 ? (
+                                              <p className="muted">Geen componenten in dit block.</p>
+                                            ) : null}
+                                            {blockBranch.components.map((componentNode) => (
+                                              <button
+                                                key={componentNode.id}
+                                                type="button"
+                                                role="treeitem"
+                                                aria-selected={selectedNode?.id === componentNode.id}
+                                                className={`tree-row tree-row-component tree-row-leaf ${selectedNode?.id === componentNode.id ? 'tree-row-selected' : ''}`}
+                                                onClick={() => handleTreeNodeSelect(componentNode)}
+                                              >
+                                                <span className="tree-chevron-spacer" aria-hidden="true" />
+                                                <span className="tree-type-chip tree-type-component">C</span>
+                                                <span className="tree-node-label">{componentNode.label}</span>
+                                              </button>
+                                            ))}
+                                          </div>
+                                        ) : null}
+                                      </div>
+                                    );
+                                  })}
                                 </div>
                               ) : null}
                             </div>
                           );
                         })}
-
-                        {articleBlocks.length === 0 ? <p className="muted">Geen blocks in dit artikel.</p> : null}
                       </div>
                     ) : null}
                   </div>
                 );
               })}
-
-              {activePageNode && filteredArticleBranches.length === 0 ? (
-                <p className="muted">
-                  {treeFilterQuery
-                    ? 'Geen onderdelen gevonden voor deze zoekterm in de actieve pagina.'
-                    : 'Geen artikelen gevonden in deze pagina.'}
-                </p>
+              {pageNodes.length === 0 ? (
+                <p className="muted">Geen pagina's gevonden in dit pakket.</p>
               ) : null}
             </div>
           </section>
+          </div>
 
-          <section className="panel-section">
-            <h3>Sessie-acties</h3>
-            <div className="control-row">
-              <button type="button" className="ghost-button" onClick={handleBackToViewer}>
-                Terug naar viewer
+          <div className="sidebar-footer" ref={exportPopoverRef}>
+            {showExportPopover ? (
+              <div className="sidebar-export-popover">
+                <p className="sidebar-export-popover-title">Officiële export</p>
+                <label className="sidebar-export-label" htmlFor="exportNameInput">
+                  Bestandsnaam
+                </label>
+                <input
+                  id="exportNameInput"
+                  className="sidebar-export-input"
+                  value={exportName}
+                  onChange={(event) => setExportName(event.target.value)}
+                  disabled={!pkg || busy}
+                />
+                <button
+                  type="button"
+                  className="sidebar-export-confirm-btn"
+                  onClick={() => { void handleOfficialExport(); setShowExportPopover(false); }}
+                  disabled={!pkg || busy || !officialExportReady}
+                >
+                  Maak officieel exportbestand
+                </button>
+              </div>
+            ) : null}
+            {hasPendingPersist ? (
+              <p className="sidebar-pending-note">Wijzigingen worden opgeslagen bij verlaten.</p>
+            ) : null}
+            <div className="sidebar-footer-actions">
+              <button
+                type="button"
+                className={`ghost-button sidebar-export-btn${showExportPopover ? ' sidebar-export-btn-active' : ''}`}
+                onClick={() => setShowExportPopover((v) => !v)}
+                disabled={!pkg || busy || !officialExportReady}
+                title={!officialExportReady ? 'Klik eerst op \'Klaar met bewerken\'' : undefined}
+              >
+                ↓ Exporteer
               </button>
               <button
                 type="button"
+                className="sidebar-done-btn"
                 onClick={handleMarkReadyForOfficialExport}
                 disabled={!pkg || busy}
               >
                 Klaar met bewerken
               </button>
             </div>
-            {hasPendingPersist ? (
-              <p className="muted">Conceptwijzigingen worden opgeslagen zodra je de editor verlaat.</p>
-            ) : null}
-          </section>
-
-          <section className="panel-section">
-            <h3>Officiële export</h3>
-            <label className="field-label" htmlFor="exportNameInput">
-              Bestandsnaam
-            </label>
-            <input
-              id="exportNameInput"
-              value={exportName}
-              onChange={(event) => setExportName(event.target.value)}
-              disabled={!pkg || busy}
-            />
-            <button
-              type="button"
-              onClick={() => void handleOfficialExport()}
-              disabled={!pkg || busy || !officialExportReady}
-            >
-              Maak officieel exportbestand
-            </button>
-          </section>
+          </div>
         </aside>
 
         <section
           ref={workspaceRef}
-          className={`panel player-panel editor-workspace editor-workspace-${workspaceMode}`}
+          className="panel player-panel editor-workspace editor-workspace-split"
           style={splitLayoutStyle}
         >
           <section className="panel-section editor-preview-shell">
-            <h3>Live e-learning preview</h3>
-            <div className={`preview-mode-badge ${previewSelectEnabled ? 'active' : 'inactive'}`}>
-              <span className="preview-mode-dot" aria-hidden="true" />
-              {previewSelectEnabled ? 'Selectiemodus staat aan' : 'Selectiemodus staat uit'}
-            </div>
-            {isPreviewNavigating ? <p className="preview-loading-chip">Pagina laden...</p> : null}
-            <div className="control-row">
-              <button
-                type="button"
-                className={workspaceMode === 'split' ? '' : 'ghost-button'}
-                onClick={() => setWorkspaceMode('split')}
-                disabled={busy}
-              >
-                Split-panel
-              </button>
-              <button
-                type="button"
-                className={workspaceMode === 'inline' ? '' : 'ghost-button'}
-                onClick={() => setWorkspaceMode('inline')}
-                disabled={busy}
-              >
-                Direct in preview
-              </button>
-              <button
-                type="button"
-                className="ghost-button"
-                onClick={handleRefreshLivePreview}
-                disabled={!livePreviewSrc || busy}
-              >
-                Herlaad preview
-              </button>
-              <button
-                type="button"
-                className="ghost-button"
-                onClick={() => setPreviewSelectEnabled((current) => !current)}
-                disabled={!livePreviewSrc || busy}
-              >
-                {previewSelectEnabled ? 'Schakel preview-selectie uit' : 'Schakel preview-selectie in'}
-              </button>
-              <button
-                type="button"
-                className="ghost-button"
-                onClick={() => setShowDebugOverlay((current) => !current)}
-                disabled={!livePreviewSrc}
-              >
-                {showDebugOverlay ? 'Verberg debug' : 'Toon debug'}
-              </button>
+            <div className="preview-shell-topbar">
+              <div className="preview-shell-left">
+                <span className="preview-shell-title">Live e-learning preview</span>
+                <div className={`preview-mode-badge ${previewSelectEnabled ? 'active' : 'inactive'}`}>
+                  <span className="preview-mode-dot" aria-hidden="true" />
+                  {previewSelectEnabled ? 'Selectie aan' : 'Selectie uit'}
+                </div>
+                {isPreviewNavigating ? <span className="preview-loading-chip">Pagina laden…</span> : null}
+              </div>
+              <div className="preview-shell-actions" ref={previewSettingsRef}>
+                <button
+                  type="button"
+                  className="ghost-button preview-settings-btn"
+                  aria-label="Preview-instellingen"
+                  aria-expanded={showPreviewSettings}
+                  onClick={() => setShowPreviewSettings((v) => !v)}
+                >
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M10 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" fill="currentColor"/>
+                    <path fillRule="evenodd" clipRule="evenodd" d="M8.257 2.23a.75.75 0 0 1 .743-.23l.002.001.012.003a2.01 2.01 0 0 1 .228.077c.149.06.352.154.578.294.45.28.96.72 1.374 1.42l.1.17.19-.04c.386-.08.776-.12 1.16-.12.097 0 .194.003.29.008l.175.013.1-.148c.527-.78 1.19-1.13 1.696-1.285a2.01 2.01 0 0 1 .228-.054l.012-.002H14.952a.75.75 0 0 1 .7.48l.94 2.478a.75.75 0 0 1-.18.808l-.13.12.05.188c.1.389.15.789.15 1.191 0 .4-.05.8-.15 1.19l-.05.19.13.12a.75.75 0 0 1 .18.808l-.94 2.479a.75.75 0 0 1-.7.48h-.005l-.013-.001a2.01 2.01 0 0 1-.228-.054c-.505-.155-1.169-.505-1.696-1.285l-.1-.148-.175.013a5.507 5.507 0 0 1-.29.008c-.384 0-.774-.04-1.16-.12l-.19-.04-.1.17c-.414.7-.924 1.14-1.374 1.42a2.968 2.968 0 0 1-.578.294 2.01 2.01 0 0 1-.228.077l-.012.003-.002.001a.75.75 0 0 1-.743-.23L7.3 15.568a.75.75 0 0 1-.008-.83l.083-.133-.056-.186A5.508 5.508 0 0 1 7.15 13c0-.486.066-.96.169-1.419l.056-.186-.083-.133a.75.75 0 0 1 .008-.83l.957-1.43a.75.75 0 0 1 .743-.23l.002.001.012.002a2.01 2.01 0 0 1 .228.078c.149.059.352.153.578.293.45.28.96.72 1.374 1.42l.1.17.19-.04c.386-.08.776-.12 1.16-.12.097 0 .194.003.29.008l.175.013.1-.148c.527-.78 1.19-1.13 1.696-1.285a2.01 2.01 0 0 1 .228-.054l.012-.002H14.952" stroke="currentColor" strokeWidth="0"/>
+                  </svg>
+                  Instellingen
+                </button>
+
+                {showPreviewSettings ? (
+                  <div className="preview-settings-dropdown">
+                    <button
+                      type="button"
+                      className="preview-settings-item"
+                      onClick={() => { handleRefreshLivePreview(); setShowPreviewSettings(false); }}
+                      disabled={!livePreviewSrc || busy}
+                    >
+                      ↺ Herlaad preview
+                    </button>
+                    <button
+                      type="button"
+                      className="preview-settings-item"
+                      onClick={() => { setPreviewSelectEnabled((c) => !c); }}
+                      disabled={!livePreviewSrc || busy}
+                    >
+                      {previewSelectEnabled ? '○ Schakel selectie uit' : '● Schakel selectie in'}
+                    </button>
+                    <div className="preview-settings-divider" />
+                    <div className="preview-settings-group">
+                      <p className="preview-settings-group-label">Titelgrootte per niveau (px)</p>
+                      {previewTitleTargets.map((target) => (
+                        <div key={target.key} className="preview-settings-field">
+                          <label className="preview-settings-field-label" htmlFor={`titleSize-${target.key}`}>
+                            {target.label}
+                          </label>
+                          <input
+                            id={`titleSize-${target.key}`}
+                            className="preview-settings-input"
+                            type="number"
+                            min={12}
+                            max={96}
+                            step={1}
+                            value={previewTitleSizesPx[target.key]}
+                            disabled={!livePreviewSrc}
+                            placeholder="Leeg = pakketstijl"
+                            onChange={(event) => {
+                              const nextRaw = event.currentTarget.value.trim();
+                              if (!nextRaw) {
+                                setPreviewTitleSizesPx((current) => ({
+                                  ...current,
+                                  [target.key]: '',
+                                }));
+                                return;
+                              }
+                              const parsed = Number(nextRaw);
+                              if (!Number.isFinite(parsed)) {
+                                return;
+                              }
+                              setPreviewTitleSizesPx((current) => ({
+                                ...current,
+                                [target.key]: String(Math.round(parsed)),
+                              }));
+                            }}
+                          />
+                        </div>
+                      ))}
+                      <p className="preview-settings-help">Leeg laten gebruikt de standaard thema-CSS.</p>
+                    </div>
+                    <button
+                      type="button"
+                      className="preview-settings-item"
+                      onClick={() => { setShowDebugOverlay((c) => !c); }}
+                      disabled={!livePreviewSrc}
+                    >
+                      {showDebugOverlay ? '○ Verberg debug-overlay' : '● Toon debug-overlay'}
+                    </button>
+                  </div>
+                ) : null}
+              </div>
             </div>
 
             {livePreviewSrc ? (
-              <div className="preview-frame-wrap">
+              <>
+                {/* Breadcrumb above canvas */}
+                {selectedNodeAncestors.length > 0 ? (
+                  <nav className="canvas-breadcrumb" aria-label="Selectie-locatie">
+                    {selectedNodeAncestors.map((ancestor, index) => (
+                      <span key={ancestor.id} className="canvas-breadcrumb-item">
+                        {index > 0 ? <span className="canvas-breadcrumb-sep" aria-hidden="true">›</span> : null}
+                        <button
+                          type="button"
+                          className={`canvas-breadcrumb-btn ${index === selectedNodeAncestors.length - 1 ? 'canvas-breadcrumb-current' : ''}`}
+                          onClick={() => handleTreeNodeSelect(ancestor)}
+                        >
+                          <span className={`tree-type-chip ${collectionChipClass[ancestor.collection]}`}>
+                            {collectionChip[ancestor.collection]}
+                          </span>
+                          {ancestor.label}
+                        </button>
+                      </span>
+                    ))}
+                  </nav>
+                ) : null}
+
+                <div className="preview-frame-wrap">
                 <iframe
                   ref={previewFrameRef}
                   key={livePreviewSrc}
@@ -2329,16 +3085,6 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
                   allow="autoplay; fullscreen"
                   sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
                 />
-
-                <button
-                  type="button"
-                  className="debug-overlay-toggle"
-                  onClick={() => setShowDebugOverlay((current) => !current)}
-                  aria-label={showDebugOverlay ? 'Verberg debug-overlay' : 'Toon debug-overlay'}
-                  title={showDebugOverlay ? 'Verberg debug-overlay' : 'Toon debug-overlay'}
-                >
-                  {showDebugOverlay ? '×' : 'i'}
-                </button>
 
                 {showDebugOverlay ? (
                   <div className="selection-debug-overlay" aria-live="polite">
@@ -2372,7 +3118,8 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
                     </p>
                   </div>
                 ) : null}
-              </div>
+                </div>
+              </>
             ) : (
               <p className="muted">Voor live preview: kies eerst een e-learning in viewer en start bewerken.</p>
             )}
@@ -2394,55 +3141,225 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
               />
 
               <section className="panel-section editor-dock">
-                <h3>Bewerken met TinyMCE</h3>
-                {selectedRecord ? (
-                  editableFields.length > 0 ? (
-                    <div className="field-grid">
-                      <label className="field-block" htmlFor="fieldPathSelect">
-                        <span>Te bewerken veld</span>
-                        <select
-                          id="fieldPathSelect"
-                          value={selectedFieldPath}
-                          onChange={(event) => setSelectedFieldPath(event.target.value)}
-                          disabled={busy || editableFields.length === 0}
+                {/* Tabbed properties panel */}
+                {selectedRecord && propsTabs.length > 0 ? (
+                  <div className="props-panel">
+                    {/* Tab strip */}
+                    <div className="props-tab-strip" role="tablist" aria-label="Eigenschappen">
+                      {propsTabs.map((tab) => (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={activeTab?.id === tab.id}
+                          className={`props-tab ${activeTab?.id === tab.id ? 'props-tab-active' : ''}`}
+                          onClick={() => setActivePropsTab(tab.id)}
                         >
-                          {editableFields.map((fieldPath) => (
-                            <option key={fieldPath} value={fieldPath}>
-                              {fieldPath}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-
-                      <div className="field-block">
-                        <span>TinyMCE editor</span>
-                        <TinyMceEditor
-                          apiKey={tinyMceApiKey}
-                          value={tinyValue}
-                          onEditorChange={handleTinyEditorChange}
-                          tinymceScriptSrc={`https://cdn.tiny.cloud/1/${tinyMceApiKey}/tinymce/7/tinymce.min.js`}
-                          disabled={busy || !selectedFieldPath || !pkg}
-                          init={{
-                            height: 320,
-                            menubar: false,
-                            plugins: 'lists link table code',
-                            toolbar:
-                              'undo redo | blocks | bold italic underline | bullist numlist | link | table | removeformat | code',
-                            branding: false,
-                            statusbar: false,
-                          }}
-                        />
-                      </div>
-
-                      <p className="muted">
-                        Wijzigingen gaan naar de tijdelijke clone en worden live geprobeerd te tonen in de echte preview.
-                      </p>
+                          {tab.label}
+                        </button>
+                      ))}
                     </div>
-                  ) : (
-                    <p className="muted">Geen bewerkbare tekstvelden gevonden.</p>
-                  )
+
+                    {/* Tab body */}
+                    {activeTab ? (
+                      <div className="props-tab-body" role="tabpanel">
+                        {activeTab.fields.map((fieldDef) => {
+                          const rawValue = selectedRecord
+                            ? (getPathValue(selectedRecord, fieldDef.path) ?? null)
+                            : null;
+
+                          if (fieldDef.kind === 'toggle') {
+                            const checked = typeof rawValue === 'boolean' ? rawValue : rawValue === 'true';
+                            return (
+                              <div key={fieldDef.path} className="props-field-row">
+                                <label className="props-toggle-label">
+                                  <span className="props-field-label">{fieldDef.label}</span>
+                                  <button
+                                    type="button"
+                                    role="switch"
+                                    aria-checked={checked}
+                                    className={`props-toggle ${checked ? 'props-toggle-on' : ''}`}
+                                    disabled={busy}
+                                    onClick={() => handlePropFieldChange(fieldDef.path, !checked)}
+                                  >
+                                    <span className="props-toggle-thumb" />
+                                  </button>
+                                </label>
+                              </div>
+                            );
+                          }
+
+                          if (fieldDef.kind === 'number') {
+                            const numValue = typeof rawValue === 'number' ? rawValue : (rawValue !== null ? Number(rawValue) : '');
+                            return (
+                              <div key={fieldDef.path} className="props-field-row">
+                                <label className="props-field-label" htmlFor={`pf-${fieldDef.path}`}>
+                                  {fieldDef.label}
+                                </label>
+                                <input
+                                  id={`pf-${fieldDef.path}`}
+                                  key={`${selectedNode?.id ?? ''}-${fieldDef.path}`}
+                                  type="number"
+                                  className="props-input"
+                                  defaultValue={numValue === '' ? '' : String(numValue)}
+                                  min={fieldDef.min}
+                                  disabled={busy}
+                                  onBlur={(e) => handlePropFieldChange(fieldDef.path, Number(e.currentTarget.value))}
+                                />
+                              </div>
+                            );
+                          }
+
+                          if (fieldDef.kind === 'select') {
+                            const strValue = typeof rawValue === 'string' ? rawValue : '';
+                            return (
+                              <div key={fieldDef.path} className="props-field-row">
+                                <label className="props-field-label" htmlFor={`pf-${fieldDef.path}`}>
+                                  {fieldDef.label}
+                                </label>
+                                <select
+                                  id={`pf-${fieldDef.path}`}
+                                  className="props-select"
+                                  value={strValue}
+                                  disabled={busy}
+                                  onChange={(e) => handlePropFieldChange(fieldDef.path, e.currentTarget.value)}
+                                >
+                                  {(fieldDef.options ?? []).map((opt) => (
+                                    <option key={opt.value} value={opt.value}>{opt.label}</option>
+                                  ))}
+                                </select>
+                              </div>
+                            );
+                          }
+
+                          if (fieldDef.kind === 'richtext') {
+                            const isActive = selectedFieldPath === fieldDef.path;
+                            return (
+                              <div key={fieldDef.path} className={`props-field-row props-richtext-row ${isActive ? 'props-richtext-active' : ''}`}>
+                                <button
+                                  type="button"
+                                  className="props-richtext-trigger"
+                                  onClick={() => {
+                                    const value = typeof rawValue === 'string' ? rawValue : '';
+                                    setSelectedFieldPath(fieldDef.path);
+                                    setTinyValue(value);
+                                  }}
+                                  disabled={busy}
+                                  aria-pressed={isActive}
+                                >
+                                  <span className="props-field-label">{fieldDef.label}</span>
+                                  <span className="props-richtext-preview">
+                                    {typeof rawValue === 'string' && rawValue.trim()
+                                      ? rawValue.replace(/<[^>]*>/g, '').slice(0, 60) + (rawValue.length > 60 ? '…' : '')
+                                      : <em>leeg</em>}
+                                  </span>
+                                  {isActive ? <span className="props-richtext-badge">Actief in editor</span> : <span className="props-richtext-edit-hint">Klik om te bewerken</span>}
+                                </button>
+                              </div>
+                            );
+                          }
+
+                          // text / url
+                          const strValue = typeof rawValue === 'string' ? rawValue : '';
+                          const isDisplayTitle = fieldDef.path === 'displayTitle';
+                          const nodeId = selectedNode?.id ?? '';
+
+                          const titleValue = isDisplayTitle
+                            ? (typeof getPathValue(selectedRecord ?? {}, 'title') === 'string'
+                              ? (getPathValue(selectedRecord ?? {}, 'title') as string)
+                              : '')
+                            : '';
+                          const isLinked = isDisplayTitle
+                            ? hasLinkedDisplayTitle(selectedRecord ?? null, nodeId, unlinkedDisplayTitleIds)
+                            : false;
+
+                          // Only show the mirrored title value when a real explicit displayTitle
+                          // exists and is treated as linked. Otherwise, show the literal field value.
+                          const displayValue = isLinked ? titleValue : strValue;
+
+                          return (
+                            <div key={fieldDef.path} className="props-field-row">
+                              <label className="props-field-label" htmlFor={`pf-${fieldDef.path}`}>
+                                {fieldDef.label}
+                              </label>
+                              <div className={isDisplayTitle ? 'props-input-linked-wrap' : undefined}>
+                                <input
+                                  id={`pf-${fieldDef.path}`}
+                                  key={`${nodeId}-${fieldDef.path}-${String(isLinked)}-${isLinked ? displayValue : ''}`}
+                                  type="text"
+                                  className={`props-input${fieldDef.kind === 'url' ? ' props-input-url' : ''}${isLinked ? ' props-input-linked' : ''}`}
+                                  defaultValue={displayValue}
+                                  disabled={busy || isLinked}
+                                  placeholder={fieldDef.placeholder ?? (fieldDef.kind === 'url' ? 'https://… of pad/naar/bestand' : '')}
+                                  onBlur={(e) => handlePropFieldChange(fieldDef.path, e.currentTarget.value)}
+                                />
+                                {isDisplayTitle ? (
+                                  <button
+                                    type="button"
+                                    className={`props-link-toggle${isLinked ? ' props-link-toggle--linked' : ' props-link-toggle--unlinked'}`}
+                                    title={isLinked ? 'Ontkoppelen van Titel' : 'Koppelen aan Titel'}
+                                    onClick={() => {
+                                      if (!selectedNode) return;
+                                      const id = selectedNode.id;
+                                      setUnlinkedDisplayTitleIds((prev) => {
+                                        const next = new Set(prev);
+                                        if (isLinked) {
+                                          // Unlink: keep current title value in displayTitle
+                                          next.add(id);
+                                          handlePropFieldChange('displayTitle', titleValue);
+                                        } else {
+                                          // Re-link: clear displayTitle back to title value
+                                          next.delete(id);
+                                          handlePropFieldChange('displayTitle', titleValue);
+                                        }
+                                        return next;
+                                      });
+                                    }}
+                                  >
+                                    {isLinked
+                                      ? /* linked: chain icon */
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                                      : /* unlinked: broken chain icon */
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+                                    }
+                                  </button>
+                                ) : null}
+                              </div>
+                            </div>
+                          );
+                        })}
+
+                        {/* TinyMCE — shown below fields when a richtext field is active */}
+                        {selectedFieldPath && activeTab.fields.some((f) => f.kind === 'richtext' && f.path === selectedFieldPath) ? (
+                          <div className="props-tinymce-wrap">
+                            <p className="props-tinymce-label muted">
+                              Editor: {activeTab.fields.find((f) => f.path === selectedFieldPath)?.label ?? selectedFieldPath}
+                            </p>
+                            <TinyMceEditor
+                              apiKey={tinyMceApiKey}
+                              value={tinyValue}
+                              onEditorChange={handleTinyEditorChange}
+                              tinymceScriptSrc={`https://cdn.tiny.cloud/1/${tinyMceApiKey}/tinymce/7/tinymce.min.js`}
+                              disabled={busy || !selectedFieldPath || !pkg}
+                              init={{
+                                height: 280,
+                                menubar: false,
+                                plugins: 'lists link table code',
+                                toolbar:
+                                  'undo redo | blocks | bold italic underline | bullist numlist | link | table | removeformat | code',
+                                branding: false,
+                                statusbar: false,
+                              }}
+                            />
+                          </div>
+                        ) : null}
+                      </div>
+                    ) : null}
+                  </div>
+                ) : selectedRecord ? (
+                  <p className="muted">Geen bewerkbare velden gevonden.</p>
                 ) : (
-                  <p className="muted">Selecteer een item om te bewerken.</p>
+                  <p className="muted">Selecteer een item om eigenschappen te bewerken.</p>
                 )}
               </section>
             </>
@@ -2462,7 +3379,7 @@ function EditorMode({ selectedPackage, sessionToken, onBackToViewer }: EditorMod
                 onClick={() => setWorkspaceMode('split')}
                 disabled={busy}
               >
-                Open TinyMCE paneel
+                Open eigenschappenpaneel
               </button>
             </section>
           )}

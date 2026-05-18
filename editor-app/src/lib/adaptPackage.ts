@@ -391,3 +391,77 @@ export function withZip(pkg: AdaptPackageData, zip: JSZip): AdaptPackageData {
     zip,
   };
 }
+
+/**
+ * Writes a primitive value (string, boolean, or number) at the given dot/bracket
+ * path inside a JSON object. Creates intermediate objects as needed.
+ * Returns false if the path is empty or the target container is not an object.
+ */
+export function writeFieldAtPath(
+  record: JsonObject,
+  path: string,
+  value: string | boolean | number,
+): boolean {
+  if (!path) {
+    return false;
+  }
+
+  // Split path into tokens, e.g. "_pageLevelProgress._isEnabled" → ["_pageLevelProgress", "_isEnabled"]
+  const tokens = path.match(/([^.[]+)|\[(\d+)\]/g);
+  if (!tokens || tokens.length === 0) {
+    return false;
+  }
+
+  let current: JsonValue = record;
+
+  for (let i = 0; i < tokens.length - 1; i += 1) {
+    const token = tokens[i];
+    const isIndex = /^\[?\d+\]?$/.test(token);
+    const key = isIndex ? parseInt(token.replace(/[[\]]/g, ''), 10) : token;
+
+    if (current === null || typeof current !== 'object') {
+      return false;
+    }
+
+    if (Array.isArray(current)) {
+      if (typeof key !== 'number') {
+        return false;
+      }
+      const next = current[key];
+      if (next === undefined || next === null) {
+        current[key] = {};
+        current = current[key] as JsonValue;
+      } else {
+        current = next;
+      }
+    } else {
+      const obj = current as JsonObject;
+      const strKey = String(key);
+      if (obj[strKey] === undefined || obj[strKey] === null) {
+        obj[strKey] = {};
+      }
+      current = obj[strKey];
+    }
+  }
+
+  const lastToken = tokens[tokens.length - 1];
+  const isLastIndex = /^\[?\d+\]?$/.test(lastToken);
+  const lastKey = isLastIndex
+    ? parseInt(lastToken.replace(/[[\]]/g, ''), 10)
+    : lastToken;
+
+  if (current === null || typeof current !== 'object') {
+    return false;
+  }
+
+  if (Array.isArray(current)) {
+    if (typeof lastKey !== 'number') {
+      return false;
+    }
+    current[lastKey] = value;
+  } else {
+    (current as JsonObject)[String(lastKey)] = value;
+  }
+
+  return true;
+}

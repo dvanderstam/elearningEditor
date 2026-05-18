@@ -66,18 +66,28 @@ function App() {
     setMode('editor');
   }
 
+  const activeContextLabel =
+    mode === 'viewer'
+      ? selectedSlug
+        ? packages.find((entry) => entry.slug === selectedSlug)?.name ?? 'Viewer klaar'
+        : packages.length > 0
+        ? `${packages.length} pakketten geladen`
+        : 'Viewer'
+      : editorTarget?.name ?? 'Editor';
+
   return (
     <div className="app-shell">
-      <header className="mode-switch-bar panel">
-        <div>
-          <p className="eyebrow">Modus</p>
-          <h1>Viewer en editor</h1>
+      <header className="workspace-topbar">
+        <div className="workspace-context">
+          <p className="eyebrow">Workspace</p>
+          <p className="workspace-context-label">{activeContextLabel}</p>
         </div>
-        <div className="mode-switch-buttons">
+        <div className="mode-switch-buttons workspace-switch" role="tablist" aria-label="Werkmodus">
           <button
             type="button"
             className={mode === 'viewer' ? 'active-tab' : 'ghost-button'}
             onClick={() => setMode('viewer')}
+            aria-pressed={mode === 'viewer'}
           >
             Viewer
           </button>
@@ -86,6 +96,7 @@ function App() {
             className={mode === 'editor' ? 'active-tab' : 'ghost-button'}
             onClick={() => setMode('editor')}
             disabled={!editorTarget}
+            aria-pressed={mode === 'editor'}
           >
             Editor
           </button>

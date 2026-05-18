@@ -69,16 +69,16 @@ function ViewerMode({
 
   return (
     <>
-      <header className="panel mode-header">
+      <section className="workspace-intro viewer-intro">
         <div>
-          <p className="eyebrow">Adapt Player</p>
-          <h2>Echte e-learning weergave</h2>
+          <p className="section-kicker">Viewer</p>
+          <h2 className="workspace-intro-title">Adapt player</h2>
         </div>
         <div className="status-stack">
           <p className="status-line">{statusMessage}</p>
           {errorMessage ? <p className="error-line">{errorMessage}</p> : null}
         </div>
-      </header>
+      </section>
 
       <main className="viewer-layout">
         <aside className="panel panel-nav">

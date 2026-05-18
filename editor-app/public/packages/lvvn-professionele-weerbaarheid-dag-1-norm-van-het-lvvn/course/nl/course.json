@@ -1,0 +1,273 @@
+{
+  "_id": "course",
+  "_type": "course",
+  "title": "LVVN Professionele Weerbaarheid - dag 1 - Norm van het LVVN",
+  "displayTitle": "Norm van het LVVN",
+  "body": "",
+  "description": "",
+  "_menu": {
+    "_cinnamonMenu": {
+      "_menuInstructionText": "Click or tap on the blocks below to find out more"
+    }
+  },
+  "_latestTrackingId": 8,
+  "_language": "nl",
+  "_multilanguage": [],
+  "_start": {
+    "_isEnabled": true,
+    "_startIds": [
+      {
+        "_id": "69eb2d51f89c982cebae332b",
+        "_skipIfComplete": false,
+        "_className": ""
+      }
+    ],
+    "_force": false,
+    "_isMenuDisabled": false
+  },
+  "_globals": {
+    "_accessibility": {
+      "_accessibilityToggleTextOn": "Toegankelijkheid aan zetten?",
+      "_accessibilityToggleTextOff": "Toegankelijkheid uit zetten?",
+      "skipNavigationText": "Sla over",
+      "_accessibilityInstructions": {
+        "touch": "Instructies: Veeg naar links voor volgende, veeg naar rechts voor vorig, dubbeltikken om iets te selecteren en swipe met twee vingers omhoog om naar de top te scrollen. ",
+        "notouch": "Instructies: Gebruik 'tab' voor volgende, gebruik 'shift-tab' voor vorige, druk op 'enter' om te selecteren en druk op 'escape' om naar boven te scrollen.",
+        "ipad": "Instructies: Veeg naar links voor volgende, veeg naar rechts voor vorig, dubbeltikken om iets te selecteren en swipe met twee vingers omhoog om naar de top te scrollen. "
+      },
+      "_ariaLabels": {
+        "navigation": "Cursus navigatie bar",
+        "skipNavigation": "Sla over",
+        "home": "Home",
+        "menuLoaded": "Menu geladen",
+        "menu": "Menu",
+        "menuItem": "Menu item",
+        "menuViewButton": "Klik hier voor meer",
+        "page": "Pagina",
+        "pageLoaded": "Pagina geladen",
+        "previous": "Vorige",
+        "navigationBack": "Ga terug",
+        "navigationDrawer": "Open cursus infomratie en zoek",
+        "closeResources": "Sluit cursus informatie",
+        "drawerBack": "Terug",
+        "drawer": "Side drawer",
+        "closeDrawer": "Sluit",
+        "closePopup": "Sluit popup",
+        "next": "Volgende",
+        "done": "Gedaan!",
+        "complete": "Voltooid",
+        "incomplete": "Onvoltooid",
+        "correct": "Correct",
+        "incorrect": "Incorrect",
+        "locked": "Vergrendeld",
+        "accessibilityToggleButton": "Hier kun je selecteren of je toegankelijkheid aan of uit wilt zetten.",
+        "feedbackPopUp": "Popup geopend",
+        "visited": "Bezocht",
+        "menuBack": "Terug naar menu",
+        "menuIndicatorHeading": "Menu item heading ",
+        "exit": "Afsluiten",
+        "logoHomeButtonAltText": "",
+        "answeredIncorrectly": "You answered incorrectly",
+        "answeredCorrectly": "You answered correctly",
+        "selectedAnswer": "selected",
+        "unselectedAnswer": "not selected",
+        "close": "Close",
+        "required": "Required",
+        "optional": "Optional",
+        "topOfContentObject": "{{type}} {{displayTitle}}",
+        "course": "Main menu"
+      },
+      "altFeedbackTitle": "Feedback"
+    },
+    "_extensions": {
+      "_drawer": {
+        "_navTooltip": {
+          "_isEnabled": true,
+          "text": "{{ariaLabel}}"
+        },
+        "_navOrder": 100
+      },
+      "_tutor": {
+        "hideFeedback": "Hide feedback"
+      },
+      "_xapi": {
+        "confirm": "Oké",
+        "lrsConnectionErrorTitle": "We kunnen geen verbinding maken met de LRS, neem contact op met RadarVertige.",
+        "lrsConnectionErrorMessage": "We kunnen geen verbinding maken met de LRS en dus jouw voortgang niet opslaan. Neem contact op met RadarVertige."
+      },
+      "_pageLevelProgress": {
+        "pageLevelProgress": "Pagina secties",
+        "pageLevelProgressIndicatorBar": "Voortgang balk. Klik hier op om te zien welke onderdelen je hebt behaald of nog moet behalen, of om direct naar een interessant onderwerp te gaan {{percentageComplete}}%",
+        "pageLevelProgressMenuBar": "Voortgang {{percentageComplete}}%",
+        "optionalContent": "Optionele inhoud",
+        "_navOrder": "0",
+        "_navTooltip": {
+          "_isEnabled": true,
+          "text": "Page progress"
+        },
+        "_showLabel": true,
+        "navLabel": "Page progress",
+        "_drawerPosition": "auto"
+      },
+      "_mentor": {
+        "pluginName": "Mentor",
+        "closePopup": "Close mentor"
+      },
+      "_references": {
+        "referencePopoverTitle": "Reference",
+        "referencesTitle": "References",
+        "furtherResourcesTitle": "Further resources"
+      },
+      "_navigation": {
+        "_skipButton": {
+          "_navOrder": -100
+        },
+        "_backButton": {
+          "_navOrder": 0
+        },
+        "_backNavTooltip": {
+          "_isEnabled": true,
+          "text": "{{ariaLabel}}"
+        },
+        "_spacers": [
+          {
+            "_navOrder": 0
+          }
+        ]
+      }
+    },
+    "_components": {
+      "_accordion": {
+        "ariaRegion": "List of expandable sections. Select each button to expand the content."
+      },
+      "_graphic": {
+        "ariaRegion": "",
+        "scrollAriaLabel": "Use the scrollbar to pan the image left and right. {{#if _graphic.alt}}{{_graphic.alt}}{{/if}}"
+      },
+      "_text": {
+        "ariaRegion": ""
+      },
+      "_narrative": {
+        "ariaRegion": "Slide show. Select the next button to progress.",
+        "previous": "{{#if title}}Back to {{{title}}}{{else}}{{_globals._accessibility._ariaLabels.previous}}{{/if}} (item {{itemNumber}} of {{totalItems}})",
+        "next": "{{#if title}}Forward to {{{title}}}{{else}}{{_globals._accessibility._ariaLabels.next}}{{/if}} (item {{itemNumber}} of {{totalItems}})",
+        "titleDialog": "Item {{itemNumber}} of {{totalItems}}",
+        "titleStrapline": "Find out more"
+      }
+    },
+    "_menu": {
+      "_cinnamonMenu": {
+        "ariaRegion": "Menu",
+        "durationLabel": "Duration:",
+        "menuItem": "Menu item.",
+        "menuEnd": "You have reached the end of the menu."
+      }
+    }
+  },
+  "_tooltips": {
+    "_isEnabled": true
+  },
+  "_buttons": {
+    "_submit": {
+      "buttonText": "Verzend",
+      "ariaLabel": "Verzend"
+    },
+    "_reset": {
+      "buttonText": "Reset",
+      "ariaLabel": "Reset"
+    },
+    "_showCorrectAnswer": {
+      "buttonText": "Toon het juiste antwoord",
+      "ariaLabel": "Toon het juiste antwoord"
+    },
+    "_hideCorrectAnswer": {
+      "buttonText": "Verberg het juiste antwoord",
+      "ariaLabel": "Verberg het juiste antwoord"
+    },
+    "_showFeedback": {
+      "buttonText": "Toon feedback",
+      "ariaLabel": "Toon feedback"
+    },
+    "remainingAttemptsText": "Resterend aantal pogingen",
+    "remainingAttemptText": "Laatste poging",
+    "disabledAriaLabel": "Deze button is niet actief."
+  },
+  "_classes": "",
+  "_lockType": null,
+  "metadata": {
+    "parentCourseIds": [
+      "62d5600c3d6c1b03df1759fa",
+      "63627929a63cf02e147f341e",
+      "637a07bb998d855659dfa5f2",
+      "637a09a9d5c7c25cb8a27ea0",
+      "646243c609c2c216a74edba3",
+      "6538fc6f95dab54eea2319f2",
+      "65390f4d6aba0e59fc63bdb6",
+      "653bbf46ea959f4380ad4700",
+      "654b9792cdf968d13ae7a44f",
+      "66a783f86b862f96ca495a51",
+      "66dae764de1c19cedbaf62c0",
+      "66dec524c40e8e599f62210e",
+      "66dff6d58ccf1952c70668ce",
+      "67ac594d2f36ac0a84d9ceb6",
+      "69df59969015f4db6fb046e5",
+      "69e5d78b07468087fc1f390f"
+    ]
+  },
+  "_tenantId": "637a0309a0037e354b8c20e7",
+  "_references": {
+    "_referenceItems": [
+      {
+        "id": "32213",
+        "citation": "<p>asdwasdaadsasad</p>",
+        "url": "",
+        "urltext": "",
+        "shouldDisplayAsButton": false
+      }
+    ],
+    "_resourceItems": []
+  },
+  "_pageFooterNavigation": {
+    "_isEnabled": true,
+    "_displayIcons": false,
+    "nextButtonText": "Volgende",
+    "prevButtonText": "Vorige",
+    "homeButtonText": "Home",
+    "upButtonText": "Omhoog",
+    "_displayOptions": "scrollToBottom",
+    "_hideHomeButton": true,
+    "_hideUpButton": true,
+    "_hidePrevButton": false,
+    "_hideNextButton": false
+  },
+  "_mentor": {
+    "_isEnabled": false,
+    "_classes": "",
+    "_mentorGraphics": [],
+    "_globalMessages": [],
+    "_canScrollToDismiss": false
+  },
+  "_assessment": {
+    "_isPercentageBased": true,
+    "_scoreToPass": 0,
+    "_correctToPass": 0
+  },
+  "_pageLevelProgress": {
+    "_isEnabled": true,
+    "title": "",
+    "_showPageCompletion": false,
+    "_isCompletionIndicatorEnabled": true,
+    "_isShownInNavigationBar": false,
+    "_showAtCourseLevel": false,
+    "_useCourseProgressInNavigationButton": false
+  },
+  "_tutor": {
+    "_type": "inline",
+    "_classes": "",
+    "_hasNotifyBottomButton": false,
+    "_button": {
+      "text": "{{_globals._extensions._tutor.hideFeedback}}",
+      "ariaLabel": "{{_globals._extensions._tutor.hideFeedback}}"
+    }
+  }
+}
